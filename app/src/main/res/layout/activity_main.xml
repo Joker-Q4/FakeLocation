@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    首页布局：现代简约 / Swiss 式栅格。
+
+    五条硬约束在这里的落点：
+    1. 等宽数字 —— tv_coords 用 TextAppearance.FakeLocation.Metric（tnum），坐标刷新时宽度不变；
+    2. 同心圆角 —— radius_card(28) - card_padding(16) = radius_inner(12)，卡片、胶囊、按钮同一套圆心；
+    3. 不做入场动画 —— 每个顶层模块仍然有 id，但启动过渡交给系统的 Splash 完成，
+       这里一出现就是最终形态（早先那套 alpha/位移 stagger 会让内容先空一下再浮现）。
+    4. 均衡换行 —— tv_address 用 breakStrategy=balanced + 有界宽度（卡片内宽），不加硬换行；
+    5. 柔和阴影 —— 全部用 elevation + 冷灰 outlineShadow，整套布局里没有一处 stroke / divider 实线。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:orientation="vertical">
+
+    <include
+        android:id="@+id/toolBar"
+        layout="@layout/item_toolbar" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/content_padding"
+            android:paddingTop="@dimen/space_sm"
+            android:paddingEnd="@dimen/content_padding"
+            android:paddingBottom="@dimen/space_2xl">
+
+            <!-- ========== 模块 1：当前选中（最高一层，唯一带大阴影的卡） ========== -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/status_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:outlineAmbientShadowColor="@color/md_shadow_ambient"
+                android:outlineSpotShadowColor="@color/md_shadow_spot"
+                app:cardBackgroundColor="@color/md_surface"
+                app:cardCornerRadius="@dimen/radius_card"
+                app:cardElevation="@dimen/elevation_card"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_padding">
+
+                    <!--
+                        顶部一行：左边小标签，右边状态徽标。
+                        原来状态胶囊压在卡片底部、地址又占满中间，四个文字层叠在一起，
+                        视觉重心落在最下面那个胶囊上；挪到右上角当"徽标"后，
+                        卡片主体只剩"地址 + 坐标"两行，读起来是一条直线。
+                    -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/home_label_selected"
+                            android:textAppearance="@style/TextAppearance.FakeLocation.Label" />
+
+                        <!-- 状态：颜色 + 文字双通道，圆角与卡片同心 -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_status_chip"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="10dp"
+                            android:paddingTop="4dp"
+                            android:paddingEnd="10dp"
+                            android:paddingBottom="4dp">
+
+                            <View
+                                android:id="@+id/status_dot"
+                                android:layout_width="6dp"
+                                android:layout_height="6dp" />
+
+                            <TextView
+                                android:id="@+id/tv_status"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:textColor="@color/md_on_surface_variant"
+                                android:textSize="12sp"
+                                tools:text="未开始" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!--
+                        均衡换行：宽度由父级卡片决定（有界），breakStrategy=balanced 让多行长度接近；
+                        不插硬换行、不用不换行空格，长地址仍会自然回退成普通换行。
+                        未选择位置时由代码降到 16sp / 常规字重 / 次要色，避免"什么都没有"占着最大字号。
+                    -->
+                    <TextView
+                        android:id="@+id/tv_address"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_md"
+                        android:ellipsize="end"
+                        android:lineSpacingExtra="2dp"
+                        android:maxLines="2"
+                        android:textAppearance="@style/TextAppearance.FakeLocation.CardValue"
+                        tools:text="浙江省杭州市西湖区文三路 90 号" />
+
+                    <!-- 等宽数字：坐标每帧都变，比例数字会让整行左右跳 -->
+                    <TextView
+                        android:id="@+id/tv_coords"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_xs"
+                        android:textAppearance="@style/TextAppearance.FakeLocation.Metric"
+                        tools:text="30.274085, 120.155070" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ========== 模块 2：选择位置（tonal，无描边） ========== -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_select"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="@dimen/space_md"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:onClick="onClick"
+                android:text="@string/home_action_pick"
+                android:textColor="@color/md_on_secondary_container"
+                android:textSize="15sp"
+                app:backgroundTint="@color/md_secondary_container"
+                app:cornerRadius="@dimen/radius_button" />
+
+            <!-- ========== 模块 3：位置漂移（功能性开关，与 LSPosed 无关） ========== -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:outlineAmbientShadowColor="@color/md_shadow_ambient"
+                android:outlineSpotShadowColor="@color/md_shadow_spot"
+                app:cardBackgroundColor="@color/md_surface"
+                app:cardCornerRadius="@dimen/radius_card"
+                app:cardElevation="@dimen/elevation_row"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:gravity="center_vertical"
+                    android:minHeight="64dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/card_padding"
+                    android:paddingTop="@dimen/space_md"
+                    android:paddingEnd="@dimen/card_padding"
+                    android:paddingBottom="@dimen/space_md">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/home_switch_drift"
+                            android:textAppearance="@style/TextAppearance.FakeLocation.RowTitle" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/home_switch_drift_desc"
+                            android:textAppearance="@style/TextAppearance.FakeLocation.RowDesc" />
+                    </LinearLayout>
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/sw_drift"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_md" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ========== 模块 4：LSPosed hook 开关（按组生成，见 MainActivity.bindToggleGroup） ========== -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_dev"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:outlineAmbientShadowColor="@color/md_shadow_ambient"
+                android:outlineSpotShadowColor="@color/md_shadow_spot"
+                app:cardBackgroundColor="@color/md_surface"
+                app:cardCornerRadius="@dimen/radius_card"
+                app:cardElevation="@dimen/elevation_row"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="@dimen/space_xs"
+                    android:paddingBottom="@dimen/space_xs">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingStart="@dimen/card_padding"
+                        android:paddingTop="@dimen/space_md"
+                        android:paddingEnd="@dimen/card_padding"
+                        android:paddingBottom="@dimen/space_xs"
+                        android:text="@string/toggle_group_developer"
+                        android:textAppearance="@style/TextAppearance.FakeLocation.Label" />
+
+                    <LinearLayout
+                        android:id="@+id/container_dev"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_usb"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:outlineAmbientShadowColor="@color/md_shadow_ambient"
+                android:outlineSpotShadowColor="@color/md_shadow_spot"
+                app:cardBackgroundColor="@color/md_surface"
+                app:cardCornerRadius="@dimen/radius_card"
+                app:cardElevation="@dimen/elevation_row"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="@dimen/space_xs"
+                    android:paddingBottom="@dimen/space_xs">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingStart="@dimen/card_padding"
+                        android:paddingTop="@dimen/space_md"
+                        android:paddingEnd="@dimen/card_padding"
+                        android:paddingBottom="@dimen/space_xs"
+                        android:text="@string/toggle_group_usb"
+                        android:textAppearance="@style/TextAppearance.FakeLocation.Label" />
+
+                    <LinearLayout
+                        android:id="@+id/container_usb"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_mock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:outlineAmbientShadowColor="@color/md_shadow_ambient"
+                android:outlineSpotShadowColor="@color/md_shadow_spot"
+                app:cardBackgroundColor="@color/md_surface"
+                app:cardCornerRadius="@dimen/radius_card"
+                app:cardElevation="@dimen/elevation_row"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="@dimen/space_xs"
+                    android:paddingBottom="@dimen/space_xs">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingStart="@dimen/card_padding"
+                        android:paddingTop="@dimen/space_md"
+                        android:paddingEnd="@dimen/card_padding"
+                        android:paddingBottom="@dimen/space_xs"
+                        android:text="@string/toggle_group_mock"
+                        android:textAppearance="@style/TextAppearance.FakeLocation.Label" />
+
+                    <LinearLayout
+                        android:id="@+id/container_mock"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ========== 模块 5：电池策略（最低强调，纯文字按钮） ========== -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/white_battery"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="@dimen/space_sm"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:onClick="onClick"
+                android:textColor="@color/md_on_surface_variant"
+                android:textSize="13sp"
+                app:cornerRadius="@dimen/radius_inner" />
+
+            <!--
+                模块状态：列出 LSPosed 框架里「当前被 Hook 的进程」（libxposed API 102 的
+                getRunningTargets）。和上面两颗按钮同级/同权重，属于排查类入口，不抢主 CTA。
+            -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_module_state"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:onClick="onClick"
+                android:text="@string/home_action_module_state"
+                android:textColor="@color/md_on_surface_variant"
+                android:textSize="13sp"
+                app:cornerRadius="@dimen/radius_inner" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- ========== 模块 6：底部操作栏（上圆角与卡片同半径，阴影替代顶部分割线） ========== -->
+    <LinearLayout
+        android:id="@+id/bottom_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_bottom_bar"
+        android:elevation="@dimen/elevation_bar"
+        android:orientation="horizontal"
+        android:outlineAmbientShadowColor="@color/md_shadow_ambient"
+        android:outlineSpotShadowColor="@color/md_shadow_spot"
+        android:paddingStart="@dimen/content_padding"
+        android:paddingTop="@dimen/space_md"
+        android:paddingEnd="@dimen/content_padding"
+        android:paddingBottom="@dimen/space_md">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/stop"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:onClick="onClick"
+            android:text="@string/home_action_stop"
+            android:textColor="@color/md_on_secondary_container"
+            android:textSize="15sp"
+            app:backgroundTint="@color/md_secondary_container"
+            app:cornerRadius="@dimen/radius_button" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/start"
+            style="@style/Widget.Material3.Button"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginStart="@dimen/space_md"
+            android:layout_weight="1"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:onClick="onClick"
+            android:text="@string/home_action_start"
+            android:textColor="@color/md_on_primary"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/md_primary"
+            app:cornerRadius="@dimen/radius_button" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--用于进行网络定位-->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!--用于访问GPS定位-->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!--高德定位/地图 SDK 通过读清单获取这几项，代码里 grep 不到引用，删掉会直接导致「定位失败」：
+        ACCESS_WIFI_STATE / CHANGE_WIFI_STATE → WiFi 定位（Hight_Accuracy 依赖）
+        ACCESS_LOCATION_EXTRA_COMMANDS → 发送额外定位指令-->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_LOCATION_EXTRA_COMMANDS" />
+    <!--用于获取运营商信息，用于支持提供运营商信息相关的接口-->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!--用于访问网络，网络定位需要上网-->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE"
+        tools:ignore="ForegroundServicesPolicy" />
+    <!--业务不是「持续读取定位」，而是「向系统注入模拟坐标」，用 specialUse 更贴切：
+        这样从后台重启前台服务不需要 ACCESS_BACKGROUND_LOCATION-->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!--
+        电池优化白名单：模拟定位是「向系统持续注入坐标」，进程一进 Doze 就会掉帧，
+        表现就是「有时候不生效」。所以需要用户把本应用设为「不限制」。
+
+        这条权限只用于 ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS 的一键确认框；
+        没有它就只能跳系统列表页让用户自己找（HomeStatus.openBatterySettings() 里已实现降级）。
+
+        Play 政策把该权限限定在「核心功能必须后台常驻」的场景（VoIP / 导航 / 运动追踪），
+        模拟定位不在其列。但本项目是 LSPosed 模块，本身就无法通过 Play 分发
+        （Play 明确禁止修改系统行为的模块），因此保留这条权限，lint 的 BatteryLife 在此忽略。
+
+        将来若要上 Play：删掉这条权限 + HomeStatus.openBatterySettings() 里的直接申请分支，
+        只保留 ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS 的降级路径即可，不改其它逻辑。
+    -->
+    <uses-permission
+        android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+        tools:ignore="BatteryLife" />
+
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="PackageVisibilityPolicy,QueryAllPackagesPermission" />
+
+    <!--
+        allowBackup=false：本应用不备份任何数据（其中包含模拟定位的运行状态与远程开关缓存）。
+        Android 12+ 的 dataExtractionRules 在这种情况下不需要额外配置，
+        lint 的提示属于模板式建议，这里显式忽略。
+    -->
+    <application
+        android:name="com.joker.fake.location.FakeApplication"
+        android:allowBackup="false"
+        android:description="@string/xposed_module_description"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/FakeLocation"
+        tools:ignore="DataExtractionRules">
+
+        <meta-data
+            android:name="com.amap.api.v2.apikey"
+            android:value="${amapKey}" />
+
+        <!--
+            首页本体不再自己当桌面入口：LAUNCHER intent-filter 全部搬到下面 4 个
+            activity-alias 上（见文件末尾的说明），所以这里是 exported=false。
+
+            显式 Intent(context, MainActivity::class.java) 不受 exported 影响
+            （同 uid 同包），MockNotification 点通知回应用照常工作。
+            exported=false 是有意的：别人不该能直接拉起这个 Activity，
+            要进桌面入口只能走「当前启用的那个 alias」。
+        -->
+        <activity
+            android:name="com.joker.fake.location.ui.main.MainActivity"
+            android:exported="false"
+            android:launchMode="singleTop" />
+
+        <!--
+            ============================================================
+            桌面图标切换：4 个 alias 共用同一个 targetActivity
+            ============================================================
+
+            Android 没有「运行时改自己桌面图标」的 API，能改的只有「哪一个组件对桌面可见」：
+              · 每个 alias 在清单里写死一套 icon + label；
+              · 运行时用 PackageManager#setComponentEnabledSetting 只启用其中一个、
+                把其余三个设为 DISABLED，桌面就只会看到一个图标。
+
+            三条硬约束（改动时不要破）：
+              1. **必须恰好启用一个**。全部禁用 = 桌面没有图标 = 用户再也进不来，
+                 只能在系统设置里卸载重装。LauncherIconSwitcher 里「先启用目标、再禁用其它」
+                 的顺序就是为这条兜底。
+              2. alias 的 name 是完整类名，且没有任何对应的类文件 —— 它是纯清单节点，
+                 不需要也不应该新建 LauncherCalendar.kt 之类的空类。
+              3. label 一起换：桌面显示的名字取自 alias 的 android:label，
+                 伪装图标配原名等于白伪装。
+
+            android:enabled 的初值只在「出厂/清数据」时有效，
+            之后 PackageManager 里保存的显式状态优先。
+        -->
+        <activity-alias
+            android:name="com.joker.fake.location.ui.main.LauncherDefault"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_round"
+            android:targetActivity="com.joker.fake.location.ui.main.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.joker.fake.location.ui.main.LauncherCalendar"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_calendar"
+            android:label="@string/launcher_label_calendar"
+            android:roundIcon="@mipmap/ic_launcher_calendar"
+            android:targetActivity="com.joker.fake.location.ui.main.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.joker.fake.location.ui.main.LauncherCalculator"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_calculator"
+            android:label="@string/launcher_label_calculator"
+            android:roundIcon="@mipmap/ic_launcher_calculator"
+            android:targetActivity="com.joker.fake.location.ui.main.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.joker.fake.location.ui.main.LauncherClock"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_clock"
+            android:label="@string/launcher_label_clock"
+            android:roundIcon="@mipmap/ic_launcher_clock"
+            android:targetActivity="com.joker.fake.location.ui.main.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <!--
+            地图页：launchMode=singleTop ⇒ 任务栈里只会存在一个实例。
+            连点「从地图添加新位置」或地图页已经在前台时，只走 onNewIntent 复用，
+            不会反复创建高德 MapView / 定位客户端（很吃内存，也慢）。
+        -->
+        <activity
+            android:name="com.joker.fake.location.ui.map.MapActivity"
+            android:launchMode="singleTop" />
+
+        <!--虚拟定位服务-->
+        <service
+            android:name="com.joker.fake.location.service.MockLocationService"
+            android:foregroundServiceType="specialUse"
+            android:stopWithTask="true">
+            <!--Android 14+ 要求 specialUse 类型必须声明用途，Play 控制台也会读这个值做审核展示-->
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="mock_location_provider" />
+        </service>
+
+        <!--
+            高德定位 SDK 的常驻服务。
+
+            `AMapLocationClient` 启动时会去 start/bind 这个 service，
+            **没在清单里注册就会直接失败**，表现出来就是
+            errorCode=10「定位客户端启动失败，请检查 AndroidManifest.xml
+            是否配置了 APSService 定位服务」，logcat 里同时会有
+            `Unable to start service Intent { cmp=<pkg>/com.amap.api.location.APSService } not found`。
+
+            这一行之前只有上面那句「定位需要的服务」的注释、没有实际标签，
+            所以模拟器上一直起不来（真机上 SDK 会走另一条定位通道，把这个问题盖住了）。
+
+            APSService 只给 SDK 自己用，不导出。
+        -->
+        <service
+            android:name="com.amap.api.location.APSService"
+            android:enabled="true"
+            android:exported="false" />
+
+        <!--
+            看门狗：服务进程被杀（onDestroy / onTaskRemoved 都不执行）时，
+            由系统闹钟把它捞起来清掉残留的 test provider。
+            不导出，只接收本应用自己的 action。
+        -->
+        <receiver
+            android:name="com.joker.fake.location.service.MockCleanupReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.joker.fake.location.action.MOCK_WATCHDOG" />
+            </intent-filter>
+        </receiver>
+
+        <!--
+            框架通信：LSPosed 对这个 authority 调 call("SendBinder")，把 IXposedService 的
+            binder 推给本应用；之后本应用用普通方法调用把开关写进框架（见 RemotePrefs）。
+            必须 exported=true —— 调用方是框架进程（root / system_server），
+            因此 provider 内部自己做调用方校验（isTrustedCaller），
+            这里的 lint 警告是有意为之，不是漏配。
+        -->
+        <provider
+            android:name="com.joker.fake.location.provider.XposedServiceProvider"
+            android:authorities="${applicationId}.XposedService"
+            android:exported="true"
+            tools:ignore="ExportedContentProvider" />
+
+    </application>
+
+</manifest>

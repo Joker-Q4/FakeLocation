@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    「删除所选」按钮的文字色：禁用时降级为 outline 灰，启用时是 error 红。
+    用 ColorStateList 而不是在代码里 setTextColor，禁用态才能被正确表达。
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/md_outline" android:state_enabled="false" />
+    <item android:color="@color/md_error" />
+</selector>

@@ -1,0 +1,156 @@
+plugins {
+    id 'com.android.application'
+}
+
+// ============================================================================
+//  签名配置：密钥文件和口令都不进仓库
+//
+//  读取顺序：local.properties（已在 .gitignore，本机配置）
+//         → 同名环境变量（CI 用）
+//  需要的四项：
+//      SIGN_STORE_FILE      密钥路径（相对 app/ 模块，也可写绝对路径）
+//      SIGN_STORE_PASSWORD
+//      SIGN_KEY_ALIAS
+//      SIGN_KEY_PASSWORD
+//
+//  四项缺任意一项就当作「没有签名配置」：
+//      debug   → 用系统默认 debug key（任何机器都能直接构建）
+//      release → 产出未签名 APK（能打包，但不能直接安装/覆盖升级）
+//  这样口令不会随源码泄漏，同时新克隆的仓库也能先跑起来。
+// ============================================================================
+def signProps = new Properties()
+def signPropsFile = rootProject.file('local.properties')
+if (signPropsFile.exists()) {
+    signPropsFile.withInputStream { signProps.load(it) }
+}
+
+def readSignValue = { String key ->
+    def fromFile = signProps.getProperty(key)
+    if (fromFile != null && !fromFile.trim().isEmpty()) {
+        return fromFile.trim()
+    }
+    def fromEnv = System.getenv(key)
+    if (fromEnv != null && !fromEnv.trim().isEmpty()) {
+        return fromEnv.trim()
+    }
+    return null
+}
+
+def signStoreFile = readSignValue('SIGN_STORE_FILE')
+def signStorePassword = readSignValue('SIGN_STORE_PASSWORD')
+def signKeyAlias = readSignValue('SIGN_KEY_ALIAS')
+def signKeyPassword = readSignValue('SIGN_KEY_PASSWORD')
+def hasSigningConfig = signStoreFile != null
+        && signStorePassword != null
+        && signKeyAlias != null
+        && signKeyPassword != null
+
+if (!hasSigningConfig) {
+    logger.lifecycle('[FakeLocation] 未配置签名（local.properties 的 SIGN_* 或同名环境变量），'
+            + 'release 将产出未签名 APK')
+}
+
+// 高德 Key 同样不进仓库：local.properties 的 AMAP_KEY → 同名环境变量
+def amapKey = readSignValue('AMAP_KEY')
+if (amapKey == null) {
+    logger.lifecycle('[FakeLocation] 未配置 AMAP_KEY（local.properties 或同名环境变量），'
+            + '地图 / 搜索 / 定位将不可用（编译不受影响）')
+    amapKey = ''
+}
+
+android {
+
+    namespace 'com.fuck.e'
+    compileSdkVersion 37
+    buildToolsVersion "37.0.0"
+
+    defaultConfig {
+        applicationId "com.fuck.e"
+        minSdkVersion 31
+        targetSdkVersion 37
+        versionCode 2
+        versionName "1.5.0"
+
+        manifestPlaceholders = [amapKey: amapKey]
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        // 只有四项配置齐全时才注册 release 签名；否则不注册，
+        // 避免 buildTypes 里引用一个不存在的 signingConfig 直接让配置阶段失败
+        if (hasSigningConfig) {
+            release {
+                storeFile file(signStoreFile)
+                storePassword signStorePassword
+                keyAlias signKeyAlias
+                keyPassword signKeyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            // 有正式签名就用它：保持历史行为（debug 包也带同一证书，覆盖安装不会冲突）
+            if (hasSigningConfig) {
+                signingConfig signingConfigs.release
+            }
+            buildConfigField "boolean", "LOG_DEBUG", "true"
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        release {
+            if (hasSigningConfig) {
+                signingConfig signingConfigs.release
+            }
+            buildConfigField "boolean", "LOG_DEBUG", "false" //不显示log
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    lintOptions {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig = true
+        viewBinding = true
+    }
+}
+
+dependencies {
+
+    implementation 'androidx.appcompat:appcompat:1.8.0'
+    implementation 'com.google.android.material:material:1.14.0'
+    implementation project(path: ':baselibrary')
+
+    implementation 'com.google.code.gson:gson:2.15.0'
+
+    // libxposed 模块侧 API：由 LSPosed 框架在运行时提供，必须 compileOnly（不能打进 APK）
+    compileOnly 'io.github.libxposed:api:102.0.0'
+    // App 侧的框架通信契约：只需 interface 模块里的 AIDL（IXposedService），
+    // 拿到 binder 后直接方法调用 requestRemotePreferences / updateRemotePreferences（见 RemotePrefs）
+    implementation 'io.github.libxposed:interface:102.0.0'
+
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.2'
+
+    //地图：高德 **3D** SDK（Maven 拉取，自带 so）
+    //  换成 3D 的原因见 MapActivity 顶部注释：2D 的 MapView 用 Canvas 在主线程绘制，
+    //  瓦片加载期间 UI 线程被占满，结果列表一滚就掉帧（实测 31.5% jank / 50th 73ms）；
+    //  3D 的 TextureMapView 走 GL 渲染线程，UI 线程不再被地图绘制拖住。
+    //  2D 的老 jar 已移到 app/libs-disabled/，不要同时放回 libs，否则包名虽不同但 so 会冲突。
+    implementation 'com.amap.api:3dmap:10.0.600'
+
+    // 搜索仍用本地 jar（版本与 3D SDK 兼容，没必要跟着升）。
+    // 定位类 `com.amap.api.location.*` 由上面 3dmap 的 AAR 一起提供，
+    // 独立的 AMap_Location jar 已停用在 app/libs-disabled/，不要放回 libs。
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+}

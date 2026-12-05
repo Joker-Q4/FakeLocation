@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><!-- 地图 · 缩小：一个减号。和 ic_zoom_in_24 同一套笔画，避免两个按钮粗细不一 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <path
+        android:pathData="M5.5,12 L18.5,12"
+        android:strokeWidth="2.2"
+        android:strokeColor="?attr/colorOnSurfaceVariant"
+        android:strokeLineCap="round" />
+</vector>

@@ -1,0 +1,41 @@
+# ---- Gradle ----
+.gradle/
+build/
+.kotlin/
+
+# ---- 本机配置 / 签名 / Key（绝不提交）----
+local.properties
+*.keystore
+*.jks
+sign.keystore
+
+# ---- IDE ----
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# ---- Android 构建产物 ----
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+output.json
+lint-results*.xml
+
+# ---- 日志与临时文件 ----
+*.log
+*.orig
+*.rej
+*.bak
+*.tmp
+
+# ---- 系统 ----
+.DS_Store
+Thumbs.db
+desktop.ini

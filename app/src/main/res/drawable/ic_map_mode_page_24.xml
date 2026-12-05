@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    选点方式 · 打开地图页：一张折起的地图。
+
+    和主题那三个图标同一套画法（1.7 描边、无填充、24dp 画布、中性色 #8A9A96），
+    放在同一个单选列表里不会显得是另一个应用的东西。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- 折起的纸面：三条竖折线把一张矩形分成三块 -->
+    <path
+        android:pathData="M3.4,6.6
+                          L8.6,4.4
+                          L15.4,6.6
+                          L20.6,4.4
+                          L20.6,17.4
+                          L15.4,19.6
+                          L8.6,17.4
+                          L3.4,19.6
+                          Z"
+        android:strokeWidth="1.7"
+        android:strokeColor="#8A9A96"
+        android:strokeLineJoin="round" />
+
+    <!-- 两条内部折痕 -->
+    <path
+        android:pathData="M8.6,4.4 L8.6,17.4"
+        android:strokeWidth="1.4"
+        android:strokeColor="#8A9A96" />
+
+    <path
+        android:pathData="M15.4,6.6 L15.4,19.6"
+        android:strokeWidth="1.4"
+        android:strokeColor="#8A9A96" />
+</vector>

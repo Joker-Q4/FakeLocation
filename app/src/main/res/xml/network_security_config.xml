@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    默认禁止明文 HTTP，只对高德（地图瓦片 / 搜索 / 网络定位）放行。
+    以前是全局 android:usesCleartextTraffic="true"，等于对所有域名放开明文。
+    如果发现地图不出图，把报错里的域名补进下面列表即可。
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">amap.com</domain>
+        <domain includeSubdomains="true">autonavi.com</domain>
+        <domain includeSubdomains="true">amapauto.com</domain>
+        <domain includeSubdomains="true">gaode.com</domain>
+        <domain includeSubdomains="true">is.autonavi.com</domain>
+    </domain-config>
+</network-security-config>

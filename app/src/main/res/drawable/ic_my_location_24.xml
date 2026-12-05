@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    选点弹框 · 回到当前位置：闭合圆环 + 中心实心点 + 四向准星短线。
+
+    ==== 为什么是闭合环 ====
+
+    早先外环留了 40° 缺口（想做个「开环」造型），实际渲染出来很难看：
+    缺口两端是圆头线帽，在 24dp 的小图上看起来像**画漏了一截**，
+    而不是刻意留白。24dp 尺寸下任何不闭合的曲线都会被读成「残缺」。
+
+    现在改成完整闭合的圆：圆心 (12,12)、半径 7.5、线宽 1.8。
+    四条准星短线从环外侧（r=9）伸到 r=10.6，与环之间留 1.5 的缝，
+    这样「环 + 短线」两个元素分得开，不会糊成一团。
+
+    几何全部以 (12,12) 为基准，中心实心点严格居中 —— 上一版中心点偏在 y=9.4。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- ===== 外环：完整闭合圆，圆心 (12,12)，半径 7.5 =====
+         用两段半圆弧拼成整圆：M 到左端点 → a 半圈 → a 半圈。
+         比 A 到自身更稳（部分渲染器对「弧的起终点重合」处理不一致，会画出缺口）。
+    -->
+    <path
+        android:pathData="M12,4.5
+                          a7.5,7.5 0 1,0 0,15
+                          a7.5,7.5 0 1,0 0,-15
+                          Z"
+        android:strokeWidth="1.8"
+        android:strokeColor="?attr/colorOnSurfaceVariant"
+        android:strokeLineJoin="round" />
+
+    <!-- ===== 中心实心圆：圆心严格 (12,12)，半径 2.4 ===== -->
+    <path
+        android:fillColor="?attr/colorOnSurfaceVariant"
+        android:pathData="M12,12
+                          m-2.4,0
+                          a2.4,2.4 0 1,0 4.8,0
+                          a2.4,2.4 0 1,0 -4.8,0
+                          Z" />
+
+    <!-- ===== 四条准星短线：自环外侧 r=9 伸到 r=10.6，以 (12,12) 对称 ===== -->
+
+    <!-- 上 -->
+    <path
+        android:pathData="M12,3 L12,1.4"
+        android:strokeWidth="1.8"
+        android:strokeColor="?attr/colorOnSurfaceVariant"
+        android:strokeLineCap="round" />
+
+    <!-- 下 -->
+    <path
+        android:pathData="M12,21 L12,22.6"
+        android:strokeWidth="1.8"
+        android:strokeColor="?attr/colorOnSurfaceVariant"
+        android:strokeLineCap="round" />
+
+    <!-- 左 -->
+    <path
+        android:pathData="M3,12 L1.4,12"
+        android:strokeWidth="1.8"
+        android:strokeColor="?attr/colorOnSurfaceVariant"
+        android:strokeLineCap="round" />
+
+    <!-- 右 -->
+    <path
+        android:pathData="M21,12 L22.6,12"
+        android:strokeWidth="1.8"
+        android:strokeColor="?attr/colorOnSurfaceVariant"
+        android:strokeLineCap="round" />
+</vector>

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    自适应图标前景层，纯矢量 XML。
+    viewport 108x108；图形全部落在中心 72x72 安全区内（x/y 约 26~82），
+    任何遮罩形状（圆形、圆角方形、水滴）裁切后定位针都完整可见。
+
+    图形构成（自底向上）：
+      柔光光晕 -> 幽灵针（左后，半透明） -> 主针投影 -> 主针 -> 双层针心 -> 偏移箭头
+    颜色沿用主题：primary #134E4A 作针心深色，针心高光取 primaryContainer 色系。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 针周围柔光：用圆形弥散光，不要沿 pin 轮廓走，
+         否则渐变底色上会浮出一块 pin 形状的重影，缩到 48dp 时像污渍 -->
+    <path android:pathData="M27,50
+                          a30,30 0 1,0 60,0
+                          a30,30 0 1,0 -60,0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="57"
+                android:centerY="50"
+                android:gradientRadius="30"
+                android:type="radial">
+                <item
+                    android:color="#1EFFFFFF"
+                    android:offset="0" />
+                <item
+                    android:color="#0BFFFFFF"
+                    android:offset="0.55" />
+                <item
+                    android:color="#00FFFFFF"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 幽灵定位针（更小、更透明，位于左后方，暗示“位置被改写”） -->
+    <path
+        android:fillAlpha="0.34"
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,38
+                          C37.86,38 34.5,41.36 34.5,45.5
+                          C34.5,51.5 42,58.5 42,58.5
+                          C42,58.5 49.5,51.5 49.5,45.5
+                          C49.5,41.36 46.14,38 42,38Z" />
+
+    <!-- 主针投影 -->
+    <path
+        android:fillAlpha="0.28"
+        android:fillColor="#00120F"
+        android:pathData="M63,44
+                          C58.03,44 54,48.03 54,53
+                          C54,60.5 63,70 63,70
+                          C63,70 72,60.5 72,53
+                          C72,48.03 67.97,44 63,44Z" />
+
+    <!-- 主定位针本体 -->
+    <path android:pathData="M63,42
+                          C58.03,42 54,46.03 54,51
+                          C54,58.5 63,68 63,68
+                          C63,68 72,58.5 72,51
+                          C72,46.03 67.97,42 63,42Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="70"
+                android:endY="68"
+                android:startX="56"
+                android:startY="42"
+                android:type="linear">
+                <item
+                    android:color="#FFFFFF"
+                    android:offset="0" />
+                <item
+                    android:color="#E4F4F1"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 针心外圈（主题 primaryContainer 色系）：圆心与针头圆心 (63,51) 对齐 -->
+    <path
+        android:fillColor="#A7EFE9"
+        android:pathData="M63,47
+                          C60.79,47 59,48.79 59,51
+                          C59,53.21 60.79,55 63,55
+                          C65.21,55 67,53.21 67,51
+                          C67,48.79 65.21,47 63,47Z" />
+
+    <!-- 针心内圈（主题 primary）：与外圈同心，半径小 1 -->
+    <path
+        android:fillColor="#134E4A"
+        android:pathData="M63,48
+                          C61.34,48 60,49.34 60,51
+                          C60,52.66 61.34,54 63,54
+                          C64.66,54 66,52.66 66,51
+                          C66,49.34 64.66,48 63,48Z" />
+
+    <!--
+        这里原来还有一个「从幽灵针指向主针」的小箭头，已经删掉：
+        它的尖端在 (50.5, 49.6)，正好戳在针体轮廓外侧，缩到 48dp 时看起来
+        就是「针边上多了一个尖刺」，而且它朝向左上、并不指向针心的圆点。
+        幽灵针本身已经表达了「位置被改写」，不需要再加这个箭头。
+    -->
+
+</vector>

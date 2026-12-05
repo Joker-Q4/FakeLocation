@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Fuck e</string>
+
+    <!-- ============ 通用动作 ============ -->
+    <string name="action_cancel">取消</string>
+    <string name="action_confirm">确定</string>
+    <string name="action_search">搜索</string>
+
+    <!-- ============ 无障碍描述（图标按钮必须有无障碍名称） ============ -->
+    <string name="selected">已选中</string>
+    <string name="cd_back">返回</string>
+    <string name="cd_search">搜索位置</string>
+    <string name="cd_confirm">确认选择</string>
+
+    <!-- ============ 首页 ============ -->
+    <string name="home_label_selected">当前选中</string>
+    <string name="home_selected_none">未选择位置</string>
+    <string name="home_status_idle">未开始</string>
+    <string name="home_status_running">模拟中…</string>
+    <string name="home_action_pick">选择位置</string>
+    <string name="home_action_start">Go Go Go</string>
+    <string name="home_action_stop">停止模拟</string>
+    <string name="home_action_battery">设置电池白名单策略（一次就好）</string>
+    <string name="home_battery_granted">电池策略：已允许无限制</string>
+
+    <!-- 首页开关 -->
+    <string name="home_switch_drift">位置漂移</string>
+    <string name="home_switch_drift_desc">在选点周围 10 米内随机走动</string>
+    <!-- 开关分组标题 -->
+    <string name="toggle_group_developer">开发者模式</string>
+    <string name="toggle_group_usb">USB / ADB 状态</string>
+    <string name="toggle_group_mock">模拟定位标记</string>
+
+    <!-- 开发者模式：Settings 表里的值，新旧 API 通道分开 -->
+    <string name="toggle_dev_settings_new">隐藏开发者选项</string>
+    <string name="toggle_dev_settings_old">隐藏开发者选项（旧 API）</string>
+    <string name="toggle_adb_new">隐藏 USB 调试开关</string>
+    <string name="toggle_adb_old">隐藏 USB 调试开关（旧 API）</string>
+    <string name="toggle_adb_wifi">隐藏无线调试</string>
+
+    <!-- USB / ADB：SystemProperties 里的状态 -->
+    <string name="toggle_prop_adbd">ADB 服务状态（init.svc.adbd）</string>
+    <string name="toggle_prop_usb_config">USB 配置（sys.usb.config）</string>
+    <string name="toggle_prop_usb_reboot">USB 重启函数（persist.sys.usb.reboot.func）</string>
+    <string name="toggle_prop_ffs_ready">USB FFS 就绪（sys.usb.ffs.ready）</string>
+
+    <!-- 模拟定位标记：一个开关覆盖返回值 / extras / 内部标志位 / 系统设置项 -->
+    <string name="toggle_mock">隐藏模拟定位标记</string>
+
+    <!--
+        首页提示：只在「用户必须知道」的时候弹 —— 失败、被前置条件挡住、主动停止。
+        开关切换、开始模拟、后台自动清理残留这些都**不弹**：
+        控件状态 / 状态卡 / 前台通知已经把结果表达清楚了，再补一条只是噪音。
+    -->
+    <string name="home_toast_pick_first">请先选择位置！</string>
+    <string name="home_toast_mock_app">请打开开发者模式，并将此应用设置为模拟定位应用</string>
+    <string name="home_toast_need_location_permission">请先授予定位权限，否则无法启动模拟定位服务</string>
+    <string name="home_toast_start_failed">启动模拟服务失败：%1$s</string>
+    <string name="home_toast_stopped">已停止模拟并清理定位数据</string>
+    <string name="home_toast_starting">已开始模拟位置</string>
+    <string name="home_toast_map_open_failed">打开地图页失败：%1$s</string>
+
+    <!-- 电池策略弹框 -->
+    <string name="battery_dialog_title">后台运行会不会被杀？</string>
+    <string name="battery_dialog_message">系统对后台应用有省电限制，加入白名单可以让模拟在切到其他 App 时更稳定。\n\n如果已经设过「无限制」却仍然提示，说明该 ROM 的省电管理和系统白名单不是同一套，直接选「仍要开始」即可，本次之后不再提示。</string>
+    <string name="battery_dialog_go_settings">去设置</string>
+    <string name="battery_dialog_start_anyway">仍要开始</string>
+    <string name="battery_settings_manual_hint">请到 系统设置 → 电池 → 应用耗电管理 里把本应用设为「无限制」</string>
+
+    <!-- ============ 地图页 ============ -->
+    <string name="map_title">选择位置</string>
+    <string name="map_loading">正在定位…</string>
+    <string name="map_no_result">没有搜索结果，可拖动地图选点</string>
+    <string name="map_location_failed_hint">未获取到当前位置，可拖动地图选点</string>
+    <string name="map_regeo_failed">获取地址失败，可拖动地图选点</string>
+    <string name="map_toast_permission_failed">权限获取失败，功能将会受影响！</string>
+    <string name="map_toast_empty_keyword">搜索的关键字不能为空！</string>
+    <string name="map_toast_location_failed">定位失败，请开启定位后再重新尝试！</string>
+    <string name="map_toast_location_no_permission">定位失败：缺少定位或 WiFi 权限（高德 SDK 需要 ACCESS_WIFI_STATE）</string>
+    <string name="map_toast_location_key_invalid">定位失败：高德 Key 与包名/签名不匹配，请检查控制台绑定</string>
+    <string name="map_toast_location_network">定位失败：网络异常，请检查网络后重试</string>
+    <string name="map_toast_no_result">没有搜索结果！</string>
+    <string name="map_toast_search_key_invalid">搜索失败：高德 Key 或签名校验未通过</string>
+    <string name="map_toast_search_quota">搜索失败：Key 访问量或频率超限，请稍后再试</string>
+    <string name="map_toast_search_bad_param">搜索失败：参数非法（页号或关键字），请重试</string>
+    <string name="map_toast_search_service">搜索失败：高德服务端异常，请稍后再试</string>
+
+    <!-- ============ 位置列表弹框 ============ -->
+    <string name="saved_dialog_title">已保存的位置</string>
+    <string name="saved_title_count">已保存的位置 (%1$d)</string>
+    <string name="saved_title_selected">已选择 %1$d 项</string>
+    <string name="saved_dialog_subtitle">点击选择 · 长按批量删除</string>
+    <string name="saved_dialog_subtitle_selection">勾选后点「删除所选」</string>
+    <string name="saved_dialog_empty">还没有保存的位置\n点下面的按钮从地图添加</string>
+    <string name="saved_action_add_new">从地图添加新位置</string>
+    <string name="saved_action_delete_selected">删除所选</string>
+    <string name="saved_unknown_address">未知地址</string>
+
+    <!-- ============ 搜索弹框 ============ -->
+    <string name="search_dialog_title">搜索位置</string>
+    <string name="search_dialog_hint">输入关键字</string>
+
+    <!-- ============ 前台服务通知 ============ -->
+    <string name="notif_channel_name">模拟定位服务</string>
+    <string name="notif_title">模拟定位服务运行中</string>
+    <string name="notif_text">点击返回应用</string>
+
+    <!-- ============ 服务错误提示 ============ -->
+    <string name="service_error_foreground">无法启动模拟定位服务：请确认已授予定位权限</string>
+    <string name="service_error_no_permission">没有模拟定位权限：请打开开发者选项，并把本应用设为「模拟位置信息应用」</string>
+    <string name="service_error_add_provider">添加 GPS 模拟定位提供者失败：%1$s</string>
+    <string name="service_error_enable_provider">启用 GPS 模拟定位失败：%1$s</string>
+    <string name="service_error_no_location_service">定位服务不可用</string>
+    <string name="service_error_start_failed">模拟定位启动失败</string>
+    <string name="service_error_invalid">模拟定位已失效，请重新开始</string>
+
+    <!-- ============ 其它弹框 ============ -->
+    <string name="dialog_title_tips">提示</string>
+    <string name="dialog_about_title">关于</string>
+
+    <!-- ============ 模块状态（libxposed API 102：读模块作用域） ============ -->
+    <!-- 模块在 LSPosed 里显示的描述：现代 API 读 <application android:description> -->
+    <string name="xposed_module_description">模拟定位 + 反检测：隐藏 mock 标记、开发者选项、USB 调试状态</string>
+    <string name="home_action_module_state">查看模块生效应用</string>
+    <!-- 首页按钮在「模块未激活」时直接换成这句；这种状态下点击不做任何事 -->
+    <string name="home_action_module_state_inactive">模块未激活</string>
+    <string name="module_state_title">模块状态</string>
+    <string name="module_state_subtitle">框架 %1$s · API %2$d</string>
+    <string name="module_state_subtitle_scope">框架 %1$s · API %2$d · 作用域 %3$d 个应用</string>
+    <!-- 作用域里一个都没有 -->
+    <string name="module_state_scope_empty">还没有在 LSPosed 里勾选任何应用。\n\n去 LSPosed → 本模块 → 作用域 里勾上需要生效的应用，然后重启那个应用。</string>
+    <string name="module_state_disconnected">未连接到 LSPosed 框架。\n先打开一次本应用；如果框架已装，可在 LSPosed 里重新启用本模块。</string>
+    <string name="module_state_unsupported">当前框架 API 低于 102，无法查询模块作用域。\n升级到支持现代 API 的 LSPosed（2.0 及以上）后可用。</string>
+    <string name="module_state_empty">还没有进程被 Hook。\n在 LSPosed 里给目标应用勾选本模块，然后重启该应用。</string>
+    <!--
+        拿不到作用域（老框架）时的回退：只列运行中的进程，且一个都没有。
+        这时问题不在本应用，而在「框架里确实没有活着且加载了模块的进程」，
+        所以要把原因摊开写，而不是让用户对着空列表猜。
+    -->
+    <string name="module_state_empty_connected">框架 %1$s（API %2$d）已连接，但返回的进程列表为空。\n\n这是「此刻的运行时快照」：\n· 模块 APK 刚更新过 —— LSPosed 会失效旧的加载记录，重启目标应用才会重新出现\n· 勾了作用域但没重启目标应用 —— 模块只在进程启动时注入\n· 目标应用进程已经被系统回收</string>
+    <string name="module_state_hint_loading">正在查询…</string>
+    <string name="module_state_action_refresh">刷新</string>
+    <string name="module_state_action_close">关闭</string>
+
+    <!--
+        ============ 桌面图标（activity-alias 切换） ============
+
+        launcher_label_* 是**桌面上的应用名**（清单里 activity-alias 的 android:label），
+        不是应用内文案：伪装成日历/计算器/时钟时，名字也必须跟着变，
+        否则图标是日历、名字还叫 Fuck e，一眼就穿帮。
+    -->
+    <string name="launcher_label_calendar">日历</string>
+    <string name="launcher_label_calculator">计算器</string>
+    <string name="launcher_label_clock">时钟</string>
+
+    <string name="home_action_launcher_icon">桌面图标</string>
+    <string name="launcher_icon_dialog_title">桌面图标</string>
+    <string name="launcher_icon_dialog_subtitle">只改桌面上的图标与名字，不影响应用本身</string>
+    <string name="launcher_icon_default">默认</string>
+    <string name="launcher_icon_default_desc">定位针图标，名字 Fuck e</string>
+    <string name="launcher_icon_calendar">日历</string>
+    <string name="launcher_icon_calendar_desc">伪装成系统日历</string>
+    <string name="launcher_icon_calculator">计算器</string>
+    <string name="launcher_icon_calculator_desc">伪装成系统计算器</string>
+    <string name="launcher_icon_clock">时钟</string>
+    <string name="launcher_icon_clock_desc">伪装成系统时钟</string>
+    <string name="launcher_icon_toast_switched">已切换为「%1$s」，桌面图标可能要几秒才刷新</string>
+    <string name="launcher_icon_toast_failed">切换图标失败：%1$s</string>
+
+    <!-- ============ 主题（浅色 / 深色 / 跟随系统） ============ -->
+    <string name="home_action_appearance">主题</string>
+    <string name="appearance_dialog_title">主题</string>
+    <string name="appearance_dialog_subtitle">点一下立即生效，界面会按新配色重新绘制</string>
+    <string name="theme_mode_follow_system">跟随系统</string>
+    <string name="theme_mode_follow_system_desc">跟着手机「深色主题」设置一起变</string>
+    <string name="theme_mode_light">浅色</string>
+    <string name="theme_mode_light_desc">始终使用浅色界面</string>
+    <string name="theme_mode_dark">深色</string>
+    <string name="theme_mode_dark_desc">始终使用深色界面，夜间更省电</string>
+
+    <!-- ============ 选点方式（地图页 / 内嵌弹框） ============ -->
+    <string name="home_action_map_picker">选点方式</string>
+    <string name="map_picker_dialog_title">选点方式</string>
+    <string name="map_picker_dialog_subtitle">内嵌弹框不需要高德 Key；地图页功能全（能搜 POI），但要 Key 有效</string>
+    <string name="map_picker_mode_page">打开地图页</string>
+    <string name="map_picker_mode_dialog">内嵌弹框</string>
+    <string name="map_picker_saved">选点方式已切换为「%1$s」</string>
+
+    <!-- ============ 内嵌选点弹框 ============ -->
+    <string name="map_picker_loading">地图加载中…</string>
+    <string name="map_picker_regeo_failed">未取到地名，可拖动地图选点</string>
+    <string name="map_picker_my_location">回到当前位置</string>
+    <string name="map_picker_confirm">用这个点</string>
+    <string name="map_picker_no_location">还没有真实定位，先允许定位权限</string>
+    <string name="map_picker_zoom_in_cd">放大</string>
+    <string name="map_picker_zoom_out_cd">缩小</string>
+    <string name="saved_action_select_all">全选</string>
+    <string name="saved_action_unselect_all">取消全选</string>
+</resources>

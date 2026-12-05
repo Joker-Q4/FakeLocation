@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    首页顶栏的 overflow 菜单。
+    showAsAction="never"：全部收进右侧三点里，顶栏只留标题 —— 首页的主 CTA 在底部，
+    顶栏出现图标按钮会跟正文抢注意力。
+
+    顺序按「改一次就长期不用动」排：选点方式（决定后面点选择位置会打开什么）→ 主题 → 桌面图标。
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_map_picker"
+        android:title="@string/home_action_map_picker"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_appearance"
+        android:title="@string/home_action_appearance"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_launcher_icon"
+        android:title="@string/home_action_launcher_icon"
+        app:showAsAction="never" />
+</menu>

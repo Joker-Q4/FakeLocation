@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    伪装图标 · 计算器（API 26+ 自适应图标）。
+    只在 AndroidManifest 的 activity-alias 里被引用，应用内界面不用它。
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_calculator_bg" />
+    <foreground android:drawable="@drawable/ic_launcher_fg_calculator" />
+</adaptive-icon>

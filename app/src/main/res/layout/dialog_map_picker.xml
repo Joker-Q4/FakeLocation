@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    内嵌选点弹框：卡片 + 自绘瓦片地图 + 底部操作条。
+
+    === 高度为什么是固定值 ===
+
+    对话框窗口是 WRAP_CONTENT 高度，里面再放 `layout_height=0dp + weight=1` 的子 View，
+    等于「按内容量出来、内容又要求撑满剩余空间」—— 量出 0 高度，地图区一片空白。
+    现在用固定高度 `@dimen/map_picker_map_height`（460dp），一次测量就定稿。
+
+    === 没有手填坐标 ===
+
+    弹框只做「在地图上挪到哪就是哪」这一件事。手填坐标会让「经纬度坐标系」
+    （GCJ-02 / WGS-84）变成用户要理解的概念，而这个弹框的价值恰恰是「不用想坐标」。
+    需要精确输入就切回「打开地图页」那条路。
+
+    === 没有底图切换 ===
+
+    普通 / 夜间**跟随主题**（`Appearance.isNight`），不提供单独开关 ——
+    深色界面里弹出一张亮地图是刺眼的，用户没必要为此多点一次。
+    卫星底图一并去掉：这个弹框用来定点，路网比影像更好认路。
+
+    === 按钮 ===
+
+    底栏只放「取消 / 用这个点」两颗，和项目里其它弹框一致。
+    缩放 + 回到当前位置做成浮在地图右上角的圆形小钮 —— 它们跟地图有关，
+    挤进底栏会把主 CTA 淹掉。
+-->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="16dp"
+    app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
+    app:cardCornerRadius="24dp"
+    app:cardElevation="6dp"
+    app:cardPreventCornerOverlap="false"
+    app:cardUseCompatPadding="false"
+    app:strokeColor="?attr/colorOutlineVariant"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="6dp"
+        android:paddingBottom="10dp">
+
+        <!-- ========== 标题区：地名 + 补充说明 + 坐标 ========== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="8dp">
+
+            <TextView
+                android:id="@+id/tv_place"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textAppearance="@style/TextAppearance.FakeLocation.RowTitle"
+                tools:text="密渡桥路 318号" />
+
+            <!--
+                补充行：高德 regeo 的 `pos` 那句话（「在百盛金座附近…」）。
+                拿不到时**用空字符串占位而不是 GONE** —— 这个弹框的地图区是固定高度、
+                但卡片整体是 WRAP_CONTENT，这一行一显一隐会让卡片总高变化，
+                弹框就会跟着上下跳。固定两行（第二行留空）高度恒定。
+            -->
+            <TextView
+                android:id="@+id/tv_place_detail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:minLines="1"
+                android:textAppearance="@style/TextAppearance.FakeLocation.RowDesc"
+                tools:text="在百盛金座附近, 在古新河(桃花河)绿道旁边" />
+
+            <TextView
+                android:id="@+id/tv_coord"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textAppearance="@style/TextAppearance.FakeLocation.Metric"
+                tools:text="30.274085, 120.155070" />
+        </LinearLayout>
+
+        <!-- ========== 地图区（高度固定，见文件头注释） ========== -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/map_picker_map_height">
+
+            <com.joker.fake.location.ui.map.tile.TileMapView
+                android:id="@+id/tile_map"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <!-- 地名加载中：左上角小胶囊，中心被图钉占着 -->
+            <TextView
+                android:id="@+id/tv_loading"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|start"
+                android:layout_margin="10dp"
+                android:background="@drawable/bg_status_chip"
+                android:paddingStart="9dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="9dp"
+                android:paddingBottom="4dp"
+                android:text="@string/map_picker_loading"
+                android:textColor="@color/md_on_surface_variant"
+                android:textSize="11sp"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <!-- 右侧浮动圆钮：回到当前位置 / 放大 / 缩小 -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:layout_margin="10dp"
+                android:orientation="vertical">
+
+                <ImageButton
+                    android:id="@+id/btn_my_location"
+                    android:layout_width="@dimen/map_picker_fab"
+                    android:layout_height="@dimen/map_picker_fab"
+                    android:background="@drawable/bg_map_fab"
+                    android:contentDescription="@string/map_picker_my_location"
+                    android:padding="9dp"
+                    android:src="@drawable/ic_my_location_24" />
+
+                <ImageButton
+                    android:id="@+id/btn_zoom_in"
+                    android:layout_width="@dimen/map_picker_fab"
+                    android:layout_height="@dimen/map_picker_fab"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_map_fab"
+                    android:contentDescription="@string/map_picker_zoom_in_cd"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_zoom_in_24" />
+
+                <ImageButton
+                    android:id="@+id/btn_zoom_out"
+                    android:layout_width="@dimen/map_picker_fab"
+                    android:layout_height="@dimen/map_picker_fab"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_map_fab"
+                    android:contentDescription="@string/map_picker_zoom_out_cd"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_zoom_out_24" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- ========== 底栏：取消 / 用这个点 ========== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="20dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="20dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_cancel"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="@string/action_cancel"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="15sp"
+                app:cornerRadius="@dimen/radius_button" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_confirm"
+                style="@style/Widget.Material3.Button"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1.4"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="@string/map_picker_confirm"
+                android:textColor="@color/md_on_primary"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/md_primary"
+                app:cornerRadius="@dimen/radius_button" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

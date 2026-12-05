@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="16dp"
+    app:cardBackgroundColor="?attr/colorSurfaceContainerHigh"
+    app:cardCornerRadius="24dp"
+    app:cardElevation="6dp"
+    app:cardPreventCornerOverlap="false"
+    app:cardUseCompatPadding="false"
+    app:strokeColor="?attr/colorOutlineVariant"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="6dp"
+        android:paddingBottom="14dp">
+
+
+        <!-- 标题 + 说明 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="24dp"
+            android:paddingTop="14dp"
+            android:paddingRight="24dp"
+            android:paddingBottom="12dp">
+
+            <TextView
+                android:id="@+id/tv_dialog_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/saved_dialog_title"
+                android:textAppearance="@style/TextAppearance.FakeLocation.DialogTitle"
+                tools:text="已保存的位置 (3)" />
+
+            <TextView
+                android:id="@+id/tv_dialog_subtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/saved_dialog_subtitle"
+                android:textAppearance="@style/TextAppearance.FakeLocation.DialogSubtitle" />
+        </LinearLayout>
+
+        <!--
+            原来这里有一条 1dp 的 View 当分割线。浅色卡片上它就是一道硬边，
+            和「不用描边、靠留白分层」的规则冲突，直接删掉：
+            标题区的 paddingBottom(12dp) + 列表的 paddingTop(6dp) 已经够分开了。
+        -->
+
+        <!-- 空态：图标 + 两行提示 -->
+        <LinearLayout
+            android:id="@+id/layout_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="36dp"
+            android:paddingBottom="36dp"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <ImageView
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:alpha="0.6"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_place_24"
+                app:tint="?attr/colorOutline" />
+
+            <TextView
+                android:id="@+id/tv_empty"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:lineSpacingExtra="4dp"
+                android:text="@string/saved_dialog_empty"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!--
+            列表。
+            用 MaxHeightRecyclerView 而不是普通 RecyclerView + 代码里 post{改高度}：
+            后者会让弹框先按全高画出来、下一帧再缩小，是「从地图页返回时偶发掉帧」的来源
+            （详见 MaxHeightRecyclerView 的类注释）。高度上限由代码在 show() 前设置，
+            在这第一个测量阶段就生效，弹框一次成形。
+        -->
+        <com.joker.fake.location.ui.widget.MaxHeightRecyclerView
+            android:id="@+id/rv_dialog_locations"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:paddingLeft="12dp"
+            android:paddingTop="6dp"
+            android:paddingRight="12dp"
+            android:paddingBottom="12dp"
+            tools:listitem="@layout/item_saved_location" />
+
+        <!--
+            多选操作栏：全选、取消、删除所选。
+
+            ==== 为什么不再是「三颗等宽」 ====
+
+            三颗同样宽度、同样样式的 MaterialButton 并排时，视觉上是三个平级选项，
+            用户第一眼读不出"这一步要干什么"；而且 360dp 屏上每颗只有约 100dp，
+            四字中文会挤到贴边。
+
+            现在的分层：
+            · **全选**（左，文字按钮 + 勾图标）：辅助动作。文案在「全选 / 取消全选」间切换；
+            · **取消**（中，灰色文字按钮）：退出口。用文字按钮而不是 OutlinedButton ——
+              项目约定「不用描边分层」，描边按钮在这个卡片里是一道多余的硬边；
+            · **删除所选**（右，**实心危险色块**）：真正的主操作。破坏性动作必须是
+              这一行里最显眼的东西，红字白底不够，实心块才够。
+
+            按钮宽度都改成 wrap_content，中间用 weight=1 的 Space 顶开：
+            文字多长按钮就多宽，永不挤字，也不会出现"全选"两个字占着 200dp 的空块。
+        -->
+        <LinearLayout
+            android:id="@+id/layout_multi_actions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="20dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginRight="20dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <!-- 全选 / 取消全选：辅助动作，主题色文字 + 勾图标 -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/tv_select_all"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minWidth="0dp"
+                android:paddingStart="10dp"
+                android:paddingEnd="12dp"
+                android:text="@string/saved_action_select_all"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="13sp"
+                app:cornerRadius="@dimen/radius_inner"
+                app:icon="@drawable/ic_check_24"
+                app:iconGravity="textStart"
+                app:iconPadding="6dp"
+                app:iconSize="16dp"
+                app:iconTint="?attr/colorPrimary" />
+
+            <!-- 弹性空隙：把「删除」推到右边，三颗按钮不会被平均分布 -->
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <!-- 取消：退出口，灰色文字按钮（不带描边） -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/tv_cancel_multi"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minWidth="0dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="@string/action_cancel"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="14sp"
+                app:cornerRadius="@dimen/radius_inner" />
+
+            <!--
+                删除所选：实心危险色块。
+                backgroundTint 与 textColor 都是 ColorStateList（见 res/color/），
+                没勾任何一条时自动变成灰底灰字，而不是消失 —— 消失会让这一行重新排版。
+            -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/tv_delete_selected"
+                style="@style/Widget.Material3.Button"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_marginStart="4dp"
+                android:enabled="false"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minWidth="0dp"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:text="@string/saved_action_delete_selected"
+                android:textColor="@color/destructive_button_text"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/destructive_button_bg"
+                app:cornerRadius="@dimen/radius_button" />
+        </LinearLayout>
+
+        <!-- 添加新位置 -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/tv_add_new"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginLeft="20dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginRight="20dp"
+            android:text="@string/saved_action_add_new"
+            android:textColor="?attr/colorOnSecondaryContainer"
+            android:textSize="15sp"
+            app:cornerRadius="16dp"
+            app:icon="@drawable/ic_add_24"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp" />
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

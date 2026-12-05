@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ Copyright (c) 2019 The sky Authors.
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- 顶栏：不用 elevation。地图每重绘一帧都要多合成一次带 elevation 的 View，
+         而且这块是纯色背景，不需要投影。 -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolBar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/toolbar_height"
+        android:background="?attr/colorPrimary"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:id="@+id/tb_content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/tb_left"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_back"
+                android:padding="12dp"
+                android:src="@drawable/ic_arrow_back_24"
+                app:tint="@color/md_on_primary" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tb_title"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="@string/map_title"
+                android:textColor="?attr/colorOnPrimary"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/tb_search"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_search"
+                android:padding="12dp"
+                android:src="@drawable/ic_search_24"
+                app:tint="@color/md_on_primary" />
+
+            <ImageView
+                android:id="@+id/tb_right"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/cd_confirm"
+                android:padding="12dp"
+                android:src="@drawable/ic_check_24"
+                app:tint="@color/md_on_primary" />
+        </androidx.appcompat.widget.LinearLayoutCompat>
+    </androidx.appcompat.widget.Toolbar>
+
+    <!--
+        地图区：顶部接顶栏，底部到结果面板顶边为止，不再延伸到屏幕底。
+        marginBottom=-28dp 让地图多探出 28dp 到面板下面 —— 面板顶部是 28dp 圆角，
+        圆角两侧会露出这块地图；不探出去的话，圆角那里露的就是窗口背景（一条黑边）。
+
+        面板固定占屏高 40%，所以列表出现/消失时地图高度都不变，不会被挤一下。
+        提示文案（正在定位 / 未获取到位置 / 搜索无结果）放在面板里，
+        无结果时顶掉列表显示 —— 位置不动，只换内容。
+        它是不可点击的，触摸事件会穿透到下面的 MapView，不影响拖动地图。
+    -->
+    <FrameLayout
+        android:id="@+id/layout_map"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginBottom="-28dp"
+        app:layout_constraintBottom_toTopOf="@id/layout_results"
+        app:layout_constraintTop_toBottomOf="@id/toolBar">
+
+        <!--
+            用 **TextureMapView** 而不是 SurfaceView 版 MapView：
+              · 它参与正常的 View 层级合成，换成夜间地图类型后仍能正常被上层弹框/浮层覆盖；
+                SurfaceView 是独立窗口，浮层会被它挡住。
+              · 渲染发生在 GL 线程，不占 UI 线程 —— 这是从 2D 换 3D 的根本目的。
+            深色模式的暗色瓦片由 `AMap.MAP_TYPE_NIGHT` 提供，不再需要叠遮罩（见 MapActivity）。
+        -->
+        <com.amap.api.maps.TextureMapView
+            android:id="@+id/map_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
+
+    <!--
+        结果面板：**底部贴屏幕底**，高度固定为屏高的 40%。
+
+        这里原来是 LinearLayout + weight(3:2) + layout_marginTop="-28dp"，面板底部会离屏幕底
+        差出整整 28dp —— weight 只决定高度，负 margin 只把整个面板往上挪，两者不会抵消。
+        现在改成 ConstraintLayout：面板只约束 bottom_toBottomOf=parent，高度用
+        layout_constraintHeight_percent 给 40%，底部自然贴死屏幕底；地图则一路铺到屏幕底、
+        被面板盖住下面一截，圆角压图的效果反而更自然（不需要负 margin）。
+    -->
+    <FrameLayout
+        android:id="@+id/layout_results"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="@drawable/bg_sheet_top"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintHeight_percent="0.4">
+
+        <!--
+            不要设 android:scrollingCache="false"：那会把 ListView 的绘制缓存关掉，
+            滚动时每一帧都要重新绘制每个可见子项（本项目条目是代码拼的 View 树，
+            还有两段文字 + 选中图标），刚进地图页瓦片还在解码时尤其明显 —— 就是掉帧的来源。
+            保持默认（开启）才能把可见区域缓存成一张 bitmap 做平移复用。
+
+            cacheColorHint 设成透明：ListView 有父背景（面板的圆角 shape）时，
+            默认会在每次滚动时把整块背景重画一遍；指定透明色可以让它跳过这一步。
+        -->
+        <ListView
+            android:id="@+id/list_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:cacheColorHint="@android:color/transparent"
+            android:divider="@null"
+            android:dividerHeight="0dp"
+            android:overScrollMode="never"
+            android:paddingTop="28dp"
+            android:paddingBottom="0dp"
+            android:scrollbars="none" />
+
+        <TextView
+            android:id="@+id/tv_prompt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:text="@string/map_loading"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="14sp"
+            android:visibility="visible" />
+    </FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    伪装图标 · 时钟 —— adaptive-icon 的 foreground 层。
+
+    白色表盘 + 深色指针 + 橙色秒点；背景是深蓝，裁成圆形 mask 后就是一整块表盘。
+    指针用 stroke 画（圆头），比 path 拼矩形省事，缩放时也不会边缘锯齿。
+
+    坐标系：canvas 108×108，表盘半径 30，圆心 (54,54)，完全落在安全区内。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 表盘 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,54 m-30,0 a30,30 0 1,0 60,0 a30,30 0 1,0 -60,0 Z" />
+
+    <!-- 12 点方向刻度：一根短粗标记，让圆看起来有「正方向」 -->
+    <path
+        android:pathData="M54,30 L54,36"
+        android:strokeWidth="4"
+        android:strokeColor="#C9D2E3"
+        android:strokeLineCap="round" />
+
+    <!-- 时针（指向 10 点）与分针（指向 2 点） -->
+    <path
+        android:pathData="M54,54 L40,42"
+        android:strokeWidth="6"
+        android:strokeColor="#0F172A"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M54,54 L74,44"
+        android:strokeWidth="4"
+        android:strokeColor="#0F172A"
+        android:strokeLineCap="round" />
+
+    <!-- 中心轴 -->
+    <path
+        android:fillColor="#FF7A50"
+        android:pathData="M54,54 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 Z" />
+</vector>

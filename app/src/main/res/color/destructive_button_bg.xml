@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    「删除所选」按钮的**底色**（实心危险按钮）。
+
+    启用：md_error（浅色 #B91C1C / 深色 #E4A8A3）——破坏性动作应当是这个块里最显眼的东西。
+    禁用：md_surface_variant —— 一条都没勾时按钮存在但不抢眼，而不是消失（消失会让
+          布局左右跳一下）。
+
+    用 ColorStateList 而不是代码里 setBackgroundTintList：禁用态需要跟着 enabled 自动变，
+    交给主题选择器表达最省事，也让 XML 里一眼能看出两种状态的差异。
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/md_surface_variant" android:state_enabled="false" />
+    <item android:color="@color/md_error" />
+</selector>

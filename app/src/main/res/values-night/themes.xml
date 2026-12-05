@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    深色（night）主题：只覆盖「和明暗有关」的两条系统栏属性。
+
+    其余语义色、窗口背景、elevation 策略都在 values/themes.xml 的 FakeLocation.Base 里写一次，
+    这里继承同一个 Base —— 所以加一个新配色属性不需要在两个文件里各写一遍。
+
+    导航栏底色在深色下是 md_surface（深），图标必须转浅，否则手势条/三键几乎看不见；
+    状态栏在首页是透明的（沉浸式，由 ImmersionBar 把图标改成浅色）。
+-->
+<resources>
+
+    <style name="FakeLocation" parent="FakeLocation.Base">
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+</resources>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    地图中心选点图钉：主题色 + 白色光晕 + 白色针心。
+
+    几何按「针尖贴在画布底边」设计（白圈尖端 y=40，针体尖端 y=38），
+    这样配合 `anchor(0.5, 1.0)` 就是「针尖 = 锚点」，不需要再去算 0.9 / 0.95 这种分数。
+    之前尖端停在 38、锚点写 0.9，SDK 对 anchor 的处理和预期差半个字符宽度，
+    表现出来就是「白色箭头没朝向正中心」。
+
+    单文件版本 ic_launcher.xml 是桌面图标，几何独立，不要跟着改。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="40dp"
+    android:viewportWidth="40"
+    android:viewportHeight="40">
+
+    <!-- 白色光晕：同形状外扩一圈，压在深色路网/建筑上也认得出 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M20,5.5
+                          C12.4,5.5 6,11.9 6,19.5
+                          C6,29.5 20,40 20,40
+                          C20,40 34,29.5 34,19.5
+                          C34,11.9 27.6,5.5 20,5.5 Z" />
+
+    <!-- 针体（主题主色） -->
+    <path
+        android:fillColor="@color/md_primary"
+        android:pathData="M20,7.5
+                          C13.5,7.5 8,13 8,19.5
+                          C8,28.5 20,38 20,38
+                          C20,38 32,28.5 32,19.5
+                          C32,13 26.5,7.5 20,7.5 Z" />
+
+    <!-- 针心 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M20,19.5
+                          m-4.2,0
+                          a4.2,4.2 0 1,0 8.4,0
+                          a4.2,4.2 0 1,0 -8.4,0 Z" />
+</vector>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    伪装图标 · 计算器 —— adaptive-icon 的 foreground 层。
+
+    深色机身 + 浅色屏幕 + 九宫格按键 + 橙色等号，是「计算器」最容易一眼认出的形状语言。
+    背景（浅灰）由 mipmap-anydpi-v26/ic_launcher_calculator.xml 提供。
+
+    坐标系：canvas 108×108，内容全部落在安全区 22→86 之内。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 机身：24..84 × 16..92，圆角 10 -->
+    <path
+        android:fillColor="#262B33"
+        android:pathData="M34,16
+                          h40
+                          a10,10 0 0 1 10,10
+                          v56
+                          a10,10 0 0 1 -10,10
+                          h-40
+                          a10,10 0 0 1 -10,-10
+                          v-56
+                          a10,10 0 0 1 10,-10
+                          Z" />
+
+    <!-- 屏幕：右对齐的浅色窗口 -->
+    <path
+        android:fillColor="#BFE3DE"
+        android:pathData="M36,24
+                          h36
+                          a4,4 0 0 1 4,4
+                          v10
+                          a4,4 0 0 1 -4,4
+                          h-36
+                          a4,4 0 0 1 -4,-4
+                          v-10
+                          a4,4 0 0 1 4,-4
+                          Z" />
+
+    <!-- 按键：3 列 × 3 行 -->
+    <path
+        android:fillColor="#5B6470"
+        android:pathData="M38,54 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 Z" />
+    <path
+        android:fillColor="#5B6470"
+        android:pathData="M54,54 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 Z" />
+    <path
+        android:fillColor="#5B6470"
+        android:pathData="M70,54 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 Z" />
+
+    <path
+        android:fillColor="#5B6470"
+        android:pathData="M38,70 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 Z" />
+    <path
+        android:fillColor="#5B6470"
+        android:pathData="M54,70 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 Z" />
+    <path
+        android:fillColor="#FF8A3D"
+        android:pathData="M70,70 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 Z" />
+
+    <path
+        android:fillColor="#5B6470"
+        android:pathData="M38,85 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 Z" />
+    <path
+        android:fillColor="#5B6470"
+        android:pathData="M54,85 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 Z" />
+    <path
+        android:fillColor="#FF8A3D"
+        android:pathData="M70,85 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 Z" />
+</vector>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    单色层（Android 13+ 主题化图标 / Themed Icons）。
+    系统只取这张图的 alpha 做遮罩并套上壁纸取色，所以这里必须是纯白实心剪影：
+    不写渐变、不写投影、不写半透明，避免主题化后变成一团灰。
+    图形与 ic_launcher_foreground.xml 对齐，去掉柔光、投影和双层针心。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 幽灵针 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,38
+                          C37.86,38 34.5,41.36 34.5,45.5
+                          C34.5,51.5 42,58.5 42,58.5
+                          C42,58.5 49.5,51.5 49.5,45.5
+                          C49.5,41.36 46.14,38 42,38Z" />
+
+    <!-- 主针（外轮廓） -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M63,42
+                          C58.03,42 54,46.03 54,51
+                          C54,58.5 63,68 63,68
+                          C63,68 72,58.5 72,51
+                          C72,46.03 67.97,42 63,42Z
+                          M63,47.4
+                          C60.73,47.4 58.9,49.23 58.9,51.5
+                          C58.9,53.77 60.73,55.6 63,55.6
+                          C65.27,55.6 67.1,53.77 67.1,51.5
+                          C67.1,49.23 65.27,47.4 63,47.4Z" />
+
+    <!-- 针心 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M63,48.5
+                          C61.29,48.5 59.9,49.89 59.9,51.6
+                          C59.9,53.31 61.29,54.7 63,54.7
+                          C64.71,54.7 66.1,53.31 66.1,51.6
+                          C66.1,49.89 64.71,48.5 63,48.5Z" />
+
+    <!-- 偏移箭头 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M50.5,49.6
+                          L54.2,47.4
+                          L54.2,48.9
+                          L58.4,48.9
+                          L58.4,50.9
+                          L54.2,50.9
+                          L54.2,52.4Z" />
+
+</vector>

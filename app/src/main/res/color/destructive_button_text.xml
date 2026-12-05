@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    「删除所选」按钮的**文字色**（实心危险按钮）。
+
+    启用：md_on_error —— 压在 md_error 实心块上，两个色板里都是高对比
+          （浅色 白字压深红 / 深色 深字压柔粉）。
+    禁用：md_on_surface_variant —— 压在 md_surface_variant 灰底上，读得出但不抢眼。
+
+    注意与 `destructive_text.xml` 的区别：那个是「红字白底」的老样式用的，
+    换成实心块之后文字不能再用 md_error（红底红字看不见）。
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/md_on_surface_variant" android:state_enabled="false" />
+    <item android:color="@color/md_on_error" />
+</selector>

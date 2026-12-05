@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    深色（night）色板：**同名覆盖** values/colors.xml。
+
+    四条原则（照着改才不会退化成「浅色反相」）：
+
+    1. **不用纯黑**：底色是 #131615 这种带一点点绿的深灰，不是 #000。
+       纯黑上任何浅色文字都会显得"发光/发糊"（Halo 效应），
+       而且 OLED 上黑到白之间的过渡会出现边缘拖影。
+    2. **文字柔和**：正文 #D2D6D4（对比约 11.5:1），次要文字 #A4AEAA（约 7:1）。
+       M3 默认给的 near-white（#E6E1E5，15:1）在纯暗环境里太扎眼；
+       这里停在"够清晰但不刺"的区间，仍远高于 WCAG AA 的 4.5:1。
+    3. **亮度分层级**：越靠前的界面越亮，明度阶梯见下面注释。
+       深色下阴影几乎不可见（黑底上叠黑），层次只能靠表面色差，所以每一级都要拉开一点。
+    4. **强调色低饱和**：primary 从浅色的 #134E4A 提亮但**降饱和**到 #86BFB6（约 33%），
+       tertiary 也换成柔和的杏色。高饱和青在暗底上会"发荧光"，眼睛很快就累。
+
+    为什么用同名覆盖而不是另起一套名字：全工程的颜色引用都是 @color/md_xxx
+    （布局、drawable、Kotlin 里的 ContextCompat.getColor 都是），
+    只要这里给出同名深色值，不需要改任何一个布局或代码，整站自动换肤。
+-->
+<resources>
+
+    <!--
+        Primary：暗底上的强调色。
+        浅色 #134E4A（深青、高对比）→ 深色 #86BFB6（中亮、低饱和）。
+        没有再往上提到 #A5F2E8 那种极亮青：那种色在暗底上会发光。
+    -->
+    <color name="md_primary">#86BFB6</color>
+    <color name="md_on_primary">#0E2C28</color>
+    <color name="md_primary_container">#1D3F3A</color>
+    <color name="md_on_primary_container">#B2D9D2</color>
+
+    <!--
+        Secondary：几乎无色相的灰绿，用于次级按钮/浅底。
+        container 特意比 surface_container_high(#262E2B) 再亮一档：
+        底部操作栏就是这个底色，次级按钮压在上面必须能分清边界。
+    -->
+    <color name="md_secondary">#A8BCB7</color>
+    <color name="md_on_secondary">#1A2A27</color>
+    <color name="md_secondary_container">#33423D</color>
+    <color name="md_on_secondary_container">#C4D3CF</color>
+
+    <!-- Tertiary：柔和杏色，状态徽标 / 「模拟中」用它，暗底上需要一点点暖 -->
+    <color name="md_tertiary">#C9A98C</color>
+    <color name="md_on_tertiary">#382413</color>
+    <color name="md_tertiary_container">#493527</color>
+    <color name="md_on_tertiary_container">#E7CDB6</color>
+
+    <!--
+        Surface / Background 亮度阶梯（越靠前的界面越亮，每级拉开 4~6 个亮度单位）：
+          背景层  background                 #131615
+          页面卡片 surface                   #1A1F1D
+          浮在卡上的小面 surface_variant      #232B29（状态胶囊、输入框底）
+          弹出层  surface_container_high     #262E2B（所有 Dialog 卡片）
+          更上层  surface_container_highest  #2D3532
+          高亮面  surface_bright             #363F3C
+          凹陷面  surface_dim                #0F1211
+    -->
+    <color name="md_background">#131615</color>
+    <color name="md_surface">#1A1F1D</color>
+    <color name="md_on_surface">#D2D6D4</color>
+    <color name="md_surface_variant">#232B29</color>
+    <color name="md_on_surface_variant">#A4AEAA</color>
+    <color name="md_outline">#47504D</color>
+    <color name="md_outline_variant">#2A312F</color>
+
+    <color name="md_surface_dim">#0F1211</color>
+    <color name="md_surface_bright">#363F3C</color>
+    <color name="md_surface_container_lowest">#0C0E0D</color>
+    <color name="md_surface_container_high">#262E2B</color>
+    <color name="md_surface_container_highest">#2D3532</color>
+
+    <!-- 阴影：黑底上纯黑阴影几乎不可见，给足不透明度但不要压死 -->
+    <color name="md_shadow_ambient">#33000000</color>
+    <color name="md_shadow_spot">#55000000</color>
+
+    <!-- Error：同样降饱和，别用 #FF4D4D 那种报警红 -->
+    <color name="md_error">#E4A8A3</color>
+    <color name="md_on_error">#3E1512</color>
+    <color name="md_error_container">#592825</color>
+    <color name="md_on_error_container">#F0CECA</color>
+
+    <!--
+        启动画面底色：比浅色那档的 #134E4A 再压暗一点。
+        深色模式下用户的眼睛已经适应了暗环境，启动瞬间弹出一块饱和深青会「闪一下」；
+        #0E2B27 与首页背景 #131615 是同一个明度带，从 splash 淡出到首页几乎没有跳变。
+    -->
+    <color name="md_splash_background">#0E2B27</color>
+
+</resources>

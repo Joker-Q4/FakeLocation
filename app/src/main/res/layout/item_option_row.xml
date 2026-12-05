@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    弹框里的一行单选：预览图标 + 名字 + 说明 + 当前生效的勾。
+
+    「桌面图标」和「外观（浅色/深色/跟随系统）」两个弹框共用这一行，
+    顺便也共用了 dialog_option_list.xml 那张卡片 —— 两边的交互完全一样，
+    只是数据源不同（LauncherIcon / ThemeMode 两个枚举）。
+
+    「选点方式」这个弹框不显示说明（`bindOption` 传 desc = 0 会把 tv_desc 设成 GONE），
+    此时行高由 minHeight 撑住 —— 68dp 是 Material 列表项的可点区域下限，
+    单行也不能比它矮，否则点按目标太小。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:minHeight="68dp"
+    android:orientation="horizontal"
+    android:paddingStart="20dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="10dp">
+
+    <!-- 预览图：直接用真实资源（桌面图标 / 主题小图），避免"图里这样、外面那样" -->
+    <ImageView
+        android:id="@+id/iv_icon"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:importantForAccessibility="no"
+        tools:src="@mipmap/ic_launcher" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.FakeLocation.RowTitle"
+            tools:text="日历" />
+
+        <TextView
+            android:id="@+id/tv_desc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textAppearance="@style/TextAppearance.FakeLocation.RowDesc"
+            tools:text="伪装成系统日历" />
+    </LinearLayout>
+
+    <!-- 当前生效的那一行才显示勾 -->
+    <ImageView
+        android:id="@+id/iv_check"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="12dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_check_24"
+        android:visibility="invisible"
+        app:tint="?attr/colorPrimary"
+        tools:visibility="visible" />
+</LinearLayout>

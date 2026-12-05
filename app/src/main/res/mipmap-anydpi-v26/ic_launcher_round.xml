@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    圆形启动器图标（API 26+）。层结构与 ic_launcher.xml 完全一致，
+    圆形遮罩由启动器裁切，图形已在中心 72dp 安全区内，无需单独缩放。
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
+</adaptive-icon>

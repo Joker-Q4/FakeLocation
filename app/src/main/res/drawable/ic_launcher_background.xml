@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    自适应图标背景层，纯矢量 XML（无任何位图）。
+    viewport 108x108，按 Material 自适应图标规范绘制：
+    中心 72x72 为可见安全区，外圈会被启动器按圆形/方形/水滴等遮罩裁掉，
+    因此底色铺满整个 108x108，光晕与高光只放在中心区域。
+    配色沿用主题 primary（#134E4A）并向下压暗，保证白色前景针有足够对比度。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 1) 主底色：左上偏亮 -> 右下偏暗的对角渐变 -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="108"
+                android:endY="108"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item
+                    android:color="#1E7268"
+                    android:offset="0" />
+                <item
+                    android:color="#134E4A"
+                    android:offset="0.52" />
+                <item
+                    android:color="#0B3531"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 2) 上半部高光带（原设计里的“上下两段”结构，改用渐变过渡） -->
+    <path android:pathData="M0,0h108v54h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="0"
+                android:endY="54"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item
+                    android:color="#2EFFFFFF"
+                    android:offset="0" />
+                <item
+                    android:color="#00FFFFFF"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 3) 中心径向柔光，让前景定位针浮起来 -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="54"
+                android:centerY="40"
+                android:gradientRadius="64"
+                android:type="radial">
+                <item
+                    android:color="#3DFFFFFF"
+                    android:offset="0" />
+                <item
+                    android:color="#12FFFFFF"
+                    android:offset="0.62" />
+                <item
+                    android:color="#00FFFFFF"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+</vector>

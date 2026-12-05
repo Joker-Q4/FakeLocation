@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <dimen name="toolbar_height">60dp</dimen>
+
+    <!--
+        同心圆角（concentric radius）。
+        规则：外层半径 = 内层半径 + 两者之间的内边距，且圆心对齐。
+        - 卡片内胶囊：radius_card(28) - card_padding(16) = radius_inner(12)
+        - 底栏内按钮：radius_card(28) - space_md(12)      = radius_button(16)
+        这样页面里所有弧线都来自同一套圆心，不会出现两种半径互相打架的"双弧"。
+    -->
+    <dimen name="radius_card">28dp</dimen>
+    <dimen name="radius_inner">12dp</dimen>
+    <dimen name="radius_button">16dp</dimen>
+
+    <!--
+        间距梯度：只允许用这几档，避免 13dp / 17dp 这类随手值。
+        16dp / 20dp 分别有语义化的 card_padding / content_padding，
+        不需要再造一组同名通用值（否则 lint 会指出它们没人用）。
+    -->
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_sm">8dp</dimen>
+    <dimen name="space_md">12dp</dimen>
+    <dimen name="space_2xl">28dp</dimen>
+
+    <!-- 页面左右内容边距：与顶栏 contentInsetStart 保持一致，标题和卡片左边线同一条 -->
+    <dimen name="content_padding">20dp</dimen>
+
+    <!-- 卡片内边距：与 radius_inner 配对（28 - 16 = 12） -->
+    <dimen name="card_padding">16dp</dimen>
+
+    <!-- 阴影高度梯度：越高越"浮"，但都保持低不透明度 -->
+    <dimen name="elevation_card">10dp</dimen>
+    <dimen name="elevation_row">3dp</dimen>
+    <dimen name="elevation_bar">14dp</dimen>
+
+    <!--
+        内嵌选点弹框：
+        · 地图区固定高度。窗口是 WRAP_CONTENT，里面再用 weight=1 会量出 0 高度（整块空白）；
+        · 460dp：卡片总高 ≈ 75（标题）+ 460（地图）+ 58（底栏）+ 16（内边距）≈ 609dp。
+          远高于项目里其它弹框（314~400dp）是有意为之 —— 选点要看路网，
+          地图太小等于没地图；
+        · 小屏放不下时由 TileMapDialog.clampMapHeightToScreen() 按屏高收缩
+          （上限 = 屏高 65% 与「屏高 - 181dp」的较小者；181 = 标题 75 + 底栏 58
+          + 卡片内边距 16 + 弹框外边距 32），所以这里可以放心给大值；
+        · FAB 42dp 比 56dp 的小一圈：它浮在地图右上角，太大就盖住内容了。
+    -->
+    <dimen name="map_picker_map_height">460dp</dimen>
+    <dimen name="map_picker_fab">42dp</dimen>
+
+</resources>

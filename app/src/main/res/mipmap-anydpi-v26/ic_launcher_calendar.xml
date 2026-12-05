@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    伪装图标 · 日历（API 26+ 自适应图标）。
+    只在 AndroidManifest 的 activity-alias 里被引用，应用内界面不用它。
+
+    项目里所有 mipmap 都只有 anydpi-v26 这一份、没有位图密度版本：
+    minSdk 是 31，v26 限定符恒命中，不需要再补 png。
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_calendar_bg" />
+    <foreground android:drawable="@drawable/ic_launcher_fg_calendar" />
+</adaptive-icon>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    伪装图标 · 日历 —— adaptive-icon 的 foreground 层。
+
+    只画「卡片 + 红色抬头 + 挂环 + 日期格」，不画背景：
+    背景由 mipmap-anydpi-v26/ic_launcher_calendar.xml 的 <background> 提供纯色，
+    launcher 换 mask（圆形 / squircle / 圆角方形）时只有这张图层被裁切。
+
+    坐标系：canvas 108×108，**安全区是中心 66%**（18→90）。
+    所以所有可见元素都落在 22→86 之间，任何 mask 都不会切到内容。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 卡片主体：22..86 × 28..88，圆角 8 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,28
+                          h48
+                          a8,8 0 0 1 8,8
+                          v44
+                          a8,8 0 0 1 -8,8
+                          h-48
+                          a8,8 0 0 1 -8,-8
+                          v-44
+                          a8,8 0 0 1 8,-8
+                          Z" />
+
+    <!-- 红色抬头：只在上两角跟随卡片的 8dp 圆角 -->
+    <path
+        android:fillColor="#E5484D"
+        android:pathData="M30,28
+                          h48
+                          a8,8 0 0 1 8,8
+                          v8
+                          h-64
+                          v-8
+                          a8,8 0 0 1 8,-8
+                          Z" />
+
+    <!-- 两个挂环：压在抬头与卡片交界处 -->
+    <path
+        android:fillColor="#9F2F33"
+        android:pathData="M33,20
+                          h5
+                          a2.5,2.5 0 0 1 2.5,2.5
+                          v8
+                          a2.5,2.5 0 0 1 -2.5,2.5
+                          h-5
+                          a2.5,2.5 0 0 1 -2.5,-2.5
+                          v-8
+                          a2.5,2.5 0 0 1 2.5,-2.5
+                          Z" />
+    <path
+        android:fillColor="#9F2F33"
+        android:pathData="M69.5,20
+                          h5
+                          a2.5,2.5 0 0 1 2.5,2.5
+                          v8
+                          a2.5,2.5 0 0 1 -2.5,2.5
+                          h-5
+                          a2.5,2.5 0 0 1 -2.5,-2.5
+                          v-8
+                          a2.5,2.5 0 0 1 2.5,-2.5
+                          Z" />
+
+    <!-- 日期格：2 行 × 3 列小圆点，最后一个是「今天」的高亮 -->
+    <path
+        android:fillColor="#D5DCDA"
+        android:pathData="M38,58 m-3.2,0 a3.2,3.2 0 1,0 6.4,0 a3.2,3.2 0 1,0 -6.4,0 Z" />
+    <path
+        android:fillColor="#D5DCDA"
+        android:pathData="M54,58 m-3.2,0 a3.2,3.2 0 1,0 6.4,0 a3.2,3.2 0 1,0 -6.4,0 Z" />
+    <path
+        android:fillColor="#D5DCDA"
+        android:pathData="M70,58 m-3.2,0 a3.2,3.2 0 1,0 6.4,0 a3.2,3.2 0 1,0 -6.4,0 Z" />
+    <path
+        android:fillColor="#D5DCDA"
+        android:pathData="M38,72 m-3.2,0 a3.2,3.2 0 1,0 6.4,0 a3.2,3.2 0 1,0 -6.4,0 Z" />
+    <path
+        android:fillColor="#E5484D"
+        android:pathData="M54,72 m-3.2,0 a3.2,3.2 0 1,0 6.4,0 a3.2,3.2 0 1,0 -6.4,0 Z" />
+    <path
+        android:fillColor="#D5DCDA"
+        android:pathData="M70,72 m-3.2,0 a3.2,3.2 0 1,0 6.4,0 a3.2,3.2 0 1,0 -6.4,0 Z" />
+</vector>

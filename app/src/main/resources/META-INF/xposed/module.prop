@@ -1,0 +1,10 @@
+# libxposed 现代模块元数据的唯一事实来源（java.util.Properties 格式）。
+# 清单里不再声明传统 xposedmodule / xposedminversion / xposedscope ——
+# 包名与作用域分别走 android:label / android:description 与同目录的 scope.list。
+minApiVersion=102
+targetApiVersion=102
+# 作用域不固定：用户可以在 LSPosed 里给任意应用勾选本模块
+staticScope=false
+# 模块 APK 更新后自动尝试热重载目标进程（仍需 Main.onHotReloading() 返回 true 才执行）。
+# 热重载要求模块**恰好有一个** Java 入口类 —— 本项目只有 java_init.list 里的 Main。
+autoHotReload=true

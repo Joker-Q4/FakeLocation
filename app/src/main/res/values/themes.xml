@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+        Material 3 主题 —— 只在这里定义「与明暗无关」的部分。
+        结构：FakeLocation.Base（语义色 + 窗口基础）← FakeLocation（本文件：浅色系统栏基调），
+              values-night/themes.xml 里同名的 FakeLocation 覆盖成深色基调。
+        父主题用 DayNight 变体：AppCompatDelegate.setDefaultNightMode 驱动它切换，
+        卡片 / 按钮 / 开关 / 弹框这些从语义色取值的组件全部自动跟着变；
+        明暗两套的颜色**值**在 values/colors.xml 与 values-night/colors.xml 里成对定义。
+    -->
+    <style name="FakeLocation.Base" parent="Theme.Material3.DayNight.NoActionBar">
+
+        <!--
+            禁用 Activity 转场动画。
+            主题切换靠 `setDefaultNightMode` 触发 recreate，系统默认会给这次窗口替换
+            加一段淡入淡出（windowAnimationStyle = @android:style/Animation.Activity）：
+            旧窗口先淡出到透明（露出黑底）、新窗口再淡入 —— 用户看到的就是「先闪一下」。
+            渐变本身由 ThemeTransition 的圆形扩散负责，这里不需要任何系统转场。
+        -->
+        <item name="android:windowAnimationStyle">@null</item>
+
+        <!-- Primary -->
+        <item name="colorPrimary">@color/md_primary</item>
+        <item name="colorOnPrimary">@color/md_on_primary</item>
+        <item name="colorPrimaryContainer">@color/md_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/md_on_primary_container</item>
+        <item name="colorPrimaryInverse">@color/md_primary_container</item>
+
+        <!-- Secondary -->
+        <item name="colorSecondary">@color/md_secondary</item>
+        <item name="colorOnSecondary">@color/md_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/md_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/md_on_secondary_container</item>
+
+        <!-- Tertiary（强 CTA） -->
+        <item name="colorTertiary">@color/md_tertiary</item>
+        <item name="colorOnTertiary">@color/md_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/md_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/md_on_tertiary_container</item>
+
+        <!-- Surface / Background -->
+        <item name="android:colorBackground">@color/md_background</item>
+        <item name="colorOnBackground">@color/md_on_surface</item>
+        <item name="colorSurface">@color/md_surface</item>
+        <item name="colorOnSurface">@color/md_on_surface</item>
+        <item name="colorSurfaceVariant">@color/md_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/md_on_surface_variant</item>
+        <item name="colorOutline">@color/md_outline</item>
+        <item name="colorOutlineVariant">@color/md_outline_variant</item>
+
+        <!--
+            Surface 容器层级（弹框卡片 / 输入框底色等会用到）。
+            必须显式定义：Theme.Material3.* 自带的是 M3 基线**紫灰**色，
+            本应用是 teal + slate，不定就会出现「弹框灰里透紫」的观感。
+        -->
+        <item name="colorSurfaceBright">@color/md_surface_bright</item>
+        <item name="colorSurfaceDim">@color/md_surface_dim</item>
+        <item name="colorSurfaceContainerLowest">@color/md_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/md_background</item>
+        <item name="colorSurfaceContainer">@color/md_surface_variant</item>
+        <item name="colorSurfaceContainerHigh">@color/md_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/md_surface_container_highest</item>
+        <item name="colorSurfaceInverse">@color/md_on_surface</item>
+        <item name="colorOnSurfaceInverse">@color/md_background</item>
+
+        <!-- Error -->
+        <item name="colorError">@color/md_error</item>
+        <item name="colorOnError">@color/md_on_error</item>
+        <item name="colorErrorContainer">@color/md_error_container</item>
+        <item name="colorOnErrorContainer">@color/md_on_error_container</item>
+
+        <!--
+            关闭 M3 的 elevation tint。
+            默认行为会按 elevation 把 primary 以约 11% 叠到卡片底色上：
+            #FFFFFF 叠 6dp 后实测是 #E5F0EF —— 白卡会被染成淡绿卡，
+            与「低饱和 + 中性阴影」的观感冲突。关掉后卡片就是纯净的表面色，
+            层次完全交给冷灰阴影，不再靠一层色偏。
+        -->
+        <item name="elevationOverlayEnabled">false</item>
+
+        <!-- 窗口 / 系统栏 -->
+        <item name="android:windowBackground">@color/md_background</item>
+        <item name="android:statusBarColor">@color/md_primary</item>
+        <item name="android:navigationBarColor">@color/md_surface</item>
+        <item name="android:windowContentOverlay">@null</item>
+
+        <!--
+            启动过渡（Android 12+ 原生 SplashScreen）。
+
+            原先这里写的是 windowDisablePreview=true，本意是「别闪一下旧界面」，
+            代价是系统不再画启动画面 —— 冷启动那 200~400 ms 就是一个没有任何内容的空窗口，
+            底色又是接近白的 md_background，用户看到的就是「白屏」。
+
+            现在改成让系统画 Branded Splash：
+              · windowSplashScreenBackground 品牌深青，两套明暗各一个值（夜色下用更暗的一档）；
+              · windowSplashScreenAnimatedIcon **故意不设** —— 不设时系统取「启动组件的 icon」，
+                也就是 desktop 上那个 activity-alias 的图标。伪装成日历/计算器时，
+                启动画面跟着显示同一个图标，不会露馅成默认定位针。
+              · windowSplashScreenAnimationDuration 只是提示值，系统按自己的节奏淡出；
+                真正的退出动画在 MainActivity.setupSplashExit() 里定制。
+        -->
+        <item name="android:windowSplashScreenBackground">@color/md_splash_background</item>
+        <item name="android:windowSplashScreenAnimationDuration">220</item>
+
+        <!-- 状态栏着色交给 ImmersionBar，这里只保证基础色一致 -->
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    </style>
+
+    <!--
+        浅色基调的系统栏：
+          · 状态栏底色是 md_primary（深青），所以图标必须是**浅色** → windowLightStatusBar=false；
+          · 导航栏底色是浅色表面，图标必须是**深色** → windowLightNavigationBar=true。
+        两者的明暗还会由 ImmersionBar 在 Activity 里按当前模式再设一次，这里只是兜底。
+    -->
+    <style name="FakeLocation" parent="FakeLocation.Base">
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+
+    <!--
+        统一的文字样式：布局里不再重复写 textSize / textColor，
+        改版式只改这里（也避免同一层级出现 13sp/14sp 混用）。
+    -->
+    <style name="TextAppearance.FakeLocation.Label" parent="">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:letterSpacing">0.04</item>
+    </style>
+
+    <style name="TextAppearance.FakeLocation.RowTitle" parent="">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="TextAppearance.FakeLocation.RowDesc" parent="">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="TextAppearance.FakeLocation.CardValue" parent="">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:letterSpacing">-0.01</item>
+        <!-- 均衡换行：多行时让各行长度尽量接近，避免最后一行只剩一个词 -->
+        <item name="android:breakStrategy">balanced</item>
+        <item name="android:hyphenationFrequency">none</item>
+    </style>
+
+    <!--
+        数值样式：等宽数字（tabular figures）。
+        比例数字里 "1" 比 "8" 窄，坐标每刷新一次整行就会左右抖；
+        tnum 让所有数字等宽，数值变化时排版是稳的。
+    -->
+    <style name="TextAppearance.FakeLocation.Metric" parent="">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+    </style>
+
+    <!-- 页面主标题（顶栏）：与内容左边线对齐，不再居中 -->
+    <style name="TextAppearance.FakeLocation.ScreenTitle" parent="">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="TextAppearance.FakeLocation.DialogTitle" parent="">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <style name="TextAppearance.FakeLocation.DialogSubtitle" parent="">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+</resources>

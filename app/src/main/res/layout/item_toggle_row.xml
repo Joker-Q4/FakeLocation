@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    单个 hook 开关行：标题 + 右侧开关。
+
+    由 MainActivity.bindToggleGroup 按 HookToggle 表动态 inflate 并塞进对应分组容器，
+    所以这里不放描述文字 —— 11 行都带副标题会让页面变得很长，
+    而每一项的名字本身已经说明了 hook 目标（例如「ADB 服务状态（init.svc.adbd）」）。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:baselineAligned="false"
+    android:gravity="center_vertical"
+    android:minHeight="56dp"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/card_padding"
+    android:paddingTop="@dimen/space_sm"
+    android:paddingEnd="@dimen/card_padding"
+    android:paddingBottom="@dimen/space_sm">
+
+    <TextView
+        android:id="@+id/tv_toggle_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:maxLines="2"
+        android:textAppearance="@style/TextAppearance.FakeLocation.RowTitle"
+        tools:text="隐藏开发者选项" />
+
+    <com.google.android.material.materialswitch.MaterialSwitch
+        android:id="@+id/sw_toggle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_md" />
+</LinearLayout>

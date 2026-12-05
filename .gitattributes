@@ -1,0 +1,11 @@
+* text=auto
+
+# 保证在 Windows / Linux / macOS 克隆后行尾一致
+gradlew text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+
+*.png binary
+*.jar binary
+*.so binary
+*.keystore binary

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    模块状态列表里的一行：应用图标 + 应用名 + 包名。
+
+    只保留这三样 —— 运行状态（pid / 已生效 / 未运行）不在这里展示：
+    这个列表回答的是「我勾选了哪些应用」，运行与否是另一回事，混在一起反而更难扫。
+
+    图标尺寸 40dp、与文字左边距 12dp：图标是这一行的视觉锚点，但主体仍然是文字。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="60dp"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/card_padding"
+    android:paddingTop="10dp"
+    android:paddingEnd="@dimen/card_padding"
+    android:paddingBottom="10dp">
+
+    <!--
+        图标用 clipToOutline 裁成圆角：adaptive icon 画出来是 108×108 的整块方形，
+        直接塞进 40dp 的 ImageView 会看到方角、和桌面上的观感对不上。
+        拿不到图标时露出 bg_app_icon 的底色，充当占位。
+    -->
+    <ImageView
+        android:id="@+id/iv_target_icon"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="@drawable/bg_app_icon"
+        android:clipToOutline="true"
+        android:importantForAccessibility="no"
+        tools:src="@mipmap/ic_launcher" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tv_target_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.FakeLocation.RowTitle"
+            tools:text="示例应用" />
+
+        <TextView
+            android:id="@+id/tv_target_pkg"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.FakeLocation.RowDesc"
+            tools:text="com.example.app" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    自适应图标（API 26+），三层全部为矢量 XML：
+      background -> drawable/ic_launcher_background.xml（vector + 渐变）
+      foreground -> drawable/ic_launcher_foreground.xml（vector + 渐变）
+      monochrome -> drawable/ic_launcher_monochrome.xml（Android 13+ 主题化图标，纯白剪影）
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
+</adaptive-icon>

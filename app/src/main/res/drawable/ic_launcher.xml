@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    单文件版启动图标：一个自包含的矢量 XML，不引用任何其它资源、不依赖任何位图。
+    用于需要“一个文件就是一个图标”的场景，例如：
+      · AndroidManifest 里的 android:icon="@drawable/ic_launcher"
+      · 分享/打包时单独取用一个图标文件
+      · 低版本或非自适应图标环境兜底
+    自适应图标（@mipmap/ic_launcher）仍由 ic_launcher_background/foreground 两层组成，
+    两者共用同一套图形与配色，视觉完全一致。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- ==================== 背景层 ==================== -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="108"
+                android:endY="108"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item
+                    android:color="#1E7268"
+                    android:offset="0" />
+                <item
+                    android:color="#134E4A"
+                    android:offset="0.52" />
+                <item
+                    android:color="#0B3531"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <path android:pathData="M0,0h108v54h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="0"
+                android:endY="54"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item
+                    android:color="#2EFFFFFF"
+                    android:offset="0" />
+                <item
+                    android:color="#00FFFFFF"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="54"
+                android:centerY="40"
+                android:gradientRadius="64"
+                android:type="radial">
+                <item
+                    android:color="#3DFFFFFF"
+                    android:offset="0" />
+                <item
+                    android:color="#12FFFFFF"
+                    android:offset="0.62" />
+                <item
+                    android:color="#00FFFFFF"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- ==================== 前景层 ==================== -->
+    <!-- 针周围柔光（圆形弥散，不沿 pin 轮廓） -->
+    <path android:pathData="M27,50
+                          a30,30 0 1,0 60,0
+                          a30,30 0 1,0 -60,0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="57"
+                android:centerY="50"
+                android:gradientRadius="30"
+                android:type="radial">
+                <item
+                    android:color="#1EFFFFFF"
+                    android:offset="0" />
+                <item
+                    android:color="#0BFFFFFF"
+                    android:offset="0.55" />
+                <item
+                    android:color="#00FFFFFF"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 幽灵定位针 -->
+    <path
+        android:fillAlpha="0.34"
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,38
+                          C37.86,38 34.5,41.36 34.5,45.5
+                          C34.5,51.5 42,58.5 42,58.5
+                          C42,58.5 49.5,51.5 49.5,45.5
+                          C49.5,41.36 46.14,38 42,38Z" />
+
+    <!-- 主针投影 -->
+    <path
+        android:fillAlpha="0.28"
+        android:fillColor="#00120F"
+        android:pathData="M63,44
+                          C58.03,44 54,48.03 54,53
+                          C54,60.5 63,70 63,70
+                          C63,70 72,60.5 72,53
+                          C72,48.03 67.97,44 63,44Z" />
+
+    <!-- 主定位针 -->
+    <path android:pathData="M63,42
+                          C58.03,42 54,46.03 54,51
+                          C54,58.5 63,68 63,68
+                          C63,68 72,58.5 72,51
+                          C72,46.03 67.97,42 63,42Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="70"
+                android:endY="68"
+                android:startX="56"
+                android:startY="42"
+                android:type="linear">
+                <item
+                    android:color="#FFFFFF"
+                    android:offset="0" />
+                <item
+                    android:color="#E4F4F1"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 针心外圈：圆心与针头圆心 (63,51) 对齐 -->
+    <path
+        android:fillColor="#A7EFE9"
+        android:pathData="M63,47
+                          C60.79,47 59,48.79 59,51
+                          C59,53.21 60.79,55 63,55
+                          C65.21,55 67,53.21 67,51
+                          C67,48.79 65.21,47 63,47Z" />
+
+    <!-- 针心内圈：与外圈同心 -->
+    <path
+        android:fillColor="#134E4A"
+        android:pathData="M63,48
+                          C61.34,48 60,49.34 60,51
+                          C60,52.66 61.34,54 63,54
+                          C64.66,54 66,52.66 66,51
+                          C66,49.34 64.66,48 63,48Z" />
+
+</vector>

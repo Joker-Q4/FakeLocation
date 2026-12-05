@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><!-- 选中条目的底色（primaryContainer 色调，12dp 圆角）；ripple 由条目 foreground 提供 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/md_primary_container" />
+    <corners android:radius="12dp" />
+</shape>

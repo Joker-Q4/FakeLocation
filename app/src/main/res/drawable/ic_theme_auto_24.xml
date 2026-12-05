@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    主题模式 · 跟随系统：一台手机的轮廓。
+
+    换过三版「组合」图标（描边半圆 / 左黄右紫半圆 / 太阳+月亮并排）都被反馈
+    「看不懂」或「不好看」—— 两个符号挤在 24dp 里，既读不出语义也谈不上好看。
+    这里改用最直接的隐喻：**跟随系统 = 跟着这台手机的设置走**。
+    配合右侧文案「跟着手机「深色主题」设置一起变」，不需要再猜图标含义。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- 机身轮廓：圆角矩形 -->
+    <path
+        android:pathData="M8.4,3.4
+                          h7.2
+                          a2.2,2.2 0 0 1 2.2,2.2
+                          v12.8
+                          a2.2,2.2 0 0 1 -2.2,2.2
+                          h-7.2
+                          a2.2,2.2 0 0 1 -2.2,-2.2
+                          v-12.8
+                          a2.2,2.2 0 0 1 2.2,-2.2
+                          Z"
+        android:strokeWidth="1.7"
+        android:strokeColor="#8A9A96" />
+
+    <!-- 底部 home 横线：一眼认出这是手机而不是一张卡片 -->
+    <path
+        android:pathData="M10.6,17.6 L13.4,17.6"
+        android:strokeWidth="1.7"
+        android:strokeColor="#8A9A96"
+        android:strokeLineCap="round" />
+</vector>

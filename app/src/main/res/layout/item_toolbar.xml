@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+    首页顶栏：与页面同底色、无 elevation、标题左对齐。
+
+    原来是「primary 实色底 + 居中白字 + 3dp 阴影」，观感偏重；
+    现代简约的做法是让顶栏彻底融进页面，只靠字号和字重建立层级，
+    这样页面只有"内容"和"卡片"两层，没有第三条视觉重线。
+-->
+<androidx.appcompat.widget.Toolbar xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/toolBar"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/toolbar_height"
+    android:background="@color/md_background"
+    android:elevation="0dp"
+    app:contentInsetEnd="@dimen/content_padding"
+    app:contentInsetLeft="0dp"
+    app:contentInsetRight="0dp"
+    app:contentInsetStart="@dimen/content_padding">
+
+    <!--
+        宽度必须是 wrap_content：Toolbar 的 menu（首页右侧三点）是在这个 TextView
+        之后才添加的子 View，title 用 match_parent 会把整行占满、视觉上压住菜单按钮。
+    -->
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tb_title"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical|start"
+        android:maxLines="1"
+        android:textAppearance="@style/TextAppearance.FakeLocation.ScreenTitle"
+        tools:text="Fuck e" />
+</androidx.appcompat.widget.Toolbar>

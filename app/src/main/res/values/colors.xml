@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="md_primary">#134E4A</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_primary_container">#CCE8E4</color>
+    <color name="md_on_primary_container">#04201D</color>
+    <color name="md_secondary">#3E4A49</color>
+    <color name="md_on_secondary">#FFFFFF</color>
+    <color name="md_secondary_container">#E4EAE8</color>
+    <color name="md_on_secondary_container">#17201F</color>
+    <color name="md_tertiary">#B45309</color>
+    <color name="md_on_tertiary">#FFFFFF</color>
+    <color name="md_tertiary_container">#F6E7D6</color>
+    <color name="md_on_tertiary_container">#3A1B00</color>
+    <color name="md_background">#F7F9F8</color>
+    <color name="md_surface">#FFFFFF</color>
+    <color name="md_on_surface">#10201E</color>
+    <color name="md_surface_variant">#EFF3F2</color>
+    <color name="md_on_surface_variant">#45524F</color>
+    <color name="md_outline">#CFD9D6</color>
+    <color name="md_outline_variant">#E1E8E5</color>
+    <color name="md_surface_dim">#EFF3F2</color>
+    <color name="md_surface_bright">#FFFFFF</color>
+    <color name="md_surface_container_lowest">#FFFFFF</color>
+    <!--
+        弹出层（Dialog）底色：浅色下保持纯白（弹框白底是既有观感），
+        深色下取比卡片更亮的一档 —— 「越靠前的界面越亮」。
+    -->
+    <color name="md_surface_container_high">#FFFFFF</color>
+    <color name="md_surface_container_highest">#E2E9E7</color>
+    <color name="md_shadow_ambient">#29303A36</color>
+    <color name="md_shadow_spot">#38222B28</color>
+    <color name="md_error">#B91C1C</color>
+    <color name="md_on_error">#FFFFFF</color>
+    <color name="md_error_container">#FFDAD6</color>
+    <color name="md_on_error_container">#410002</color>
+
+    <!--
+        启动画面（Android 12+ SplashScreen）的底色。
+        用品牌深青而不是页面底色：白底 + 居中图标在浅色模式下还是「一块白」，分不清是在加载；
+        深青底能明确表达「正在启动」，且图标（青绿渐变 + 白针）压在上面是同一个色系。
+        深色模式另有一档更暗的（values-night/colors.xml）。
+    -->
+    <color name="md_splash_background">#134E4A</color>
+
+    <!--
+        ============ 伪装图标的自适应背景色 ============
+        adaptive-icon 的 <background> 允许直接引用颜色，比再画一层 vector 省事。
+        这三套图标只用于桌面 launcher（activity-alias 的 android:icon），
+        不进应用内任何界面，因此不参与 Material 语义色。
+    -->
+    <color name="ic_launcher_calendar_bg">#EEF1F0</color>
+    <color name="ic_launcher_calculator_bg">#F2F3F5</color>
+    <color name="ic_launcher_clock_bg">#0F172A</color>
+</resources>

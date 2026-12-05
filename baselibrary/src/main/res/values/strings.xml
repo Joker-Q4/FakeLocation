@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 权限提示（baselibrary 自己的文案，避免依赖 app 模块资源） -->
+    <string name="permission_partial_granted">获取部分权限成功，但部分权限未正常授予</string>
+    <string name="permission_denied_manual">有些权限被永久拒绝授权，请手动授予</string>
+    <string name="permission_not_granted">部分权限未授予，相关功能会受影响</string>
+</resources>
